@@ -1,5 +1,7 @@
 # 03 — Teknik Mimari ve Kodlama Standartları
 
+Sürüm: 1.1.0 (bkz. `prompts/001-project-setup.md` değişiklik geçmişi)
+
 ## 1. Teknoloji yığını
 
 | Alan | Teknoloji | Not |
@@ -8,32 +10,29 @@
 | Kimlik doğrulama | Firebase Authentication | E-posta / şifre |
 | Veritabanı | Cloud Firestore | Koleksiyon / doküman yapısı |
 | Backend yetkilendirme | Firestore Security Rules | Rol ve işlem bazlı |
-| Durum yönetimi | provider | |
-| Yönlendirme | go_router | Oturum ve role göre yönlendirme |
+| Durum yönetimi | StatefulWidget + setState | Ek paket yok |
+| Yönlendirme | Navigator + MaterialPageRoute | Ek paket yok |
 
-Paketler ilgili PDD adımında eklenir; bu doküman o adımda güncellenir.
+Planlanan paketler (PDD-004'te eklenecek): `firebase_core`, `firebase_auth`,
+`cloud_firestore`, `intl`. Bunların dışında paket eklenmez.
 
-## 2. Katmanlar ve sorumlulukları
+## 2. Katmanlar
 
 ```
-Ekran (screens)  →  Provider  →  Repository  →  Service  →  Firebase
-      ↑                                                        │
-      └──────────── durum (loading / data / empty / error) ────┘
+Ekran (screens)  →  Service (services)  →  Firebase
+      ↑                    │
+      └── model (models) ──┘
 ```
 
 | Klasör | Sorumluluk | Yapamaz |
 |---|---|---|
-| `screens/` | Arayüzü çizer, kullanıcı etkileşimini provider'a iletir | Firebase'e erişemez |
-| `widgets/` | Birden fazla ekranda kullanılan ortak bileşenler | İş kuralı içeremez |
-| `providers/` | Ekran durumunu tutar, repository'yi çağırır | Firebase'e doğrudan erişemez |
-| `repositories/` | İş kuralları, veri dönüştürme, model üretme | Arayüz kodu içeremez |
-| `services/` | Firebase ile ham iletişim (Auth, Firestore) | İş kuralı içeremez |
-| `models/` | Veri sınıfları, `fromMap` / `toMap` | Başka katmanı çağıramaz |
-| `core/constants/` | Koleksiyon adları, roller, sabitler | |
-| `core/theme/` | Renkler, yazı stilleri, tema | |
-| `core/routes/` | Rota tanımları ve yetki yönlendirmeleri | |
-| `core/errors/` | Uygulama hata sınıfları ve Türkçe hata mesajları | |
-| `core/utils/` | Validasyon, tarih biçimlendirme gibi yardımcılar | |
+| `screens/` | Arayüzü çizer; `setState` ile yükleniyor, hata ve veri durumunu tutar; servisi çağırır | Firebase'e doğrudan erişemez |
+| `widgets/` | Ortak bileşenler: liste elemanları, diyaloglar, durum görünümleri | Servis çağıramaz |
+| `services/` | Firebase ile iletişim ve iş kuralları (ör. başvuru yalnızca taslakken düzenlenir) | Arayüz kodu içeremez |
+| `models/` | Veri sınıfları: `fromMap`, `toMap`, `copyWith` | Başka katmanı çağıramaz |
+| `core/constants/` | Koleksiyon adları, rol kodları, durum değerleri, yetki kodları | |
+| `core/theme/` | Renkler ve tema | |
+| `core/utils/` | Validasyon ve tarih biçimlendirme yardımcıları | |
 
 ## 3. Klasör yapısı
 
@@ -41,48 +40,72 @@ Ekran (screens)  →  Provider  →  Repository  →  Service  →  Firebase
 lib/
 ├── core/
 │   ├── constants/
-│   ├── errors/
-│   ├── routes/
 │   ├── theme/
 │   └── utils/
 ├── models/
 ├── services/
-├── repositories/
-├── providers/
-├── screens/        (modül bazlı alt klasörler: auth/, festival/, submission/ ...)
+├── screens/        (modül bazlı alt klasörler: auth/, festival/, film/ ...)
 ├── widgets/
 └── main.dart
 ```
 
-## 4. Kodlama standartları
+## 4. Oturum ve rol bilgisi
 
-- Dosya adları `snake_case`: `festival_repository.dart`
-- Sınıf adları `PascalCase`: `FestivalRepository`
-- Değişken ve metot adları `camelCase`: `fetchFestivals()`
-- Ekran sınıfları `Screen`, provider sınıfları `Provider` ekiyle biter.
+- Giriş yapan kullanıcının bilgileri, rolü ve yetkileri `SessionService` içinde tutulur.
+- Ekranlar menü ve butonları göstermek için `SessionService`'e sorar
+  (ör. `session.can('edition.manage')`).
+- Bu kontrol yalnızca kullanıcı deneyimi içindir. Asıl yetki kontrolü
+  Firestore Security Rules içinde yapılır (bkz. `06-authentication-authorization.md`).
+
+## 5. Ekran durum kalıbı
+
+Veri gösteren her ekran aynı kalıbı kullanır:
+
+```dart
+bool _isLoading = true;
+String? _errorMessage;
+List<Edition> _items = [];
+
+Future<void> _load() async {
+  setState(() {
+    _isLoading = true;
+    _errorMessage = null;
+  });
+  try {
+    final items = await _service.getEditions();
+    if (!mounted) return;
+    setState(() => _items = items);
+  } on Exception catch (error) {
+    if (!mounted) return;
+    setState(() => _errorMessage = 'Veriler yüklenemedi: $error');
+  } finally {
+    if (mounted) setState(() => _isLoading = false);
+  }
+}
+```
+
+| Durum | Gösterilen |
+|---|---|
+| Yükleniyor | `CircularProgressIndicator` |
+| Hata | Hata mesajı ve "Tekrar dene" butonu |
+| Boş | Açıklayıcı mesaj ve varsa ilgili aksiyon butonu |
+| Veri | Liste / detay; `RefreshIndicator` ile yenilenebilir |
+
+Ekleme, güncelleme ve silme işlemlerinden sonra sonuç `SnackBar` ile bildirilir.
+Silme işlemleri onay diyaloğu ile yapılır.
+
+## 6. Kodlama standartları
+
+- Dosya adları `snake_case`: `edition_service.dart`
+- Sınıf adları `PascalCase`: `EditionService`
+- Değişken ve metot adları `camelCase`: `getEditions()`
+- Ekran sınıfları `Screen` ekiyle biter: `EditionListScreen`
 - Firestore koleksiyon adları kodda yazılmaz; `core/constants` içindeki sabitlerden okunur.
 - Kullanıcıya görünen metinler Türkçedir.
 - `flutter analyze` uyarı vermeyecek şekilde kod yazılır.
 
-## 5. Ekran durumları
+## 7. Responsive tasarım
 
-Veri gösteren her ekran şu dört durumu ele alır:
-
-| Durum | Gösterilen |
-|---|---|
-| loading | Yükleniyor göstergesi |
-| success | Veri |
-| empty | Açıklayıcı boş durum mesajı ve varsa ilgili aksiyon butonu |
-| error | Türkçe hata mesajı ve "Tekrar dene" butonu |
-
-## 6. Responsive tasarım
-
-- Sabit piksel genişlikleri yerine `Expanded`, `Flexible` ve `LayoutBuilder` kullanılır.
+- Sabit piksel genişlikleri yerine `Expanded`, `Flexible` ve `Wrap` kullanılır.
 - Geniş ekranlarda içerik en fazla 600 px genişliğe sınırlanır ve ortalanır.
-- Listeler küçük ekranda kaydırılabilir olur, taşma (overflow) hatası verilmez.
-
-## 7. Güvenlik ilkesi
-
-Arayüzdeki yetki kontrolleri yalnızca kullanıcı deneyimi içindir.
-Asıl yetki kontrolü Firestore Security Rules içinde yapılır.
-Kural ve rol tanımları `docs/06-authentication-authorization.md` dosyasında yer alır.
+- Formlar ve listeler kaydırılabilir olur; taşma (overflow) hatası verilmez.

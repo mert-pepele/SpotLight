@@ -10,7 +10,7 @@ geliştirme adımı önce dokümante edilir, yapay zekâya verilen promptlar
 
 ## Teknolojiler
 
-Flutter · Dart · Firebase Authentication · Cloud Firestore · Firestore Security Rules · Provider · go_router
+Flutter · Dart · Firebase Authentication · Cloud Firestore · Firestore Security Rules
 
 ## Kullanıcı rolleri
 
@@ -25,6 +25,7 @@ Flutter · Dart · Firebase Authentication · Cloud Firestore · Firestore Secur
 
 ## Dokümantasyon
 
+- [Geliştirme planı](docs/00-development-plan.md)
 - [Proje genel bakışı](docs/01-project-overview.md)
 - [Fonksiyonel gereksinimler](docs/02-functional-requirements.md)
 - [Teknik mimari](docs/03-technical-architecture.md)
