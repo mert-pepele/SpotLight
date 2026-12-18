@@ -7,3 +7,4 @@ Arşivlenen promptların içeriği değiştirilmez; revizyonlar ayrı dosyada tu
 | --------- | ------------------------------------------ | ------------------ | ---------- | ------------------------------------------------------------ |
 | PDD-001   | Proje Kurulumu ve Mimari Standartlar       | Proje mimarisi     | Tamamlandı (v1.1.0) | [001-project-setup.md](001-project-setup.md)                 |
 | PDD-002   | Proje Kapsamı ve Fonksiyonel Gereksinimler | Gereksinim analizi | Tamamlandı | [002-requirements-analysis.md](002-requirements-analysis.md) |
+| PDD-003 | Veritabanı Tasarımı | Veri modeli | Tamamlandı | [003-database-design.md](003-database-design.md) |
