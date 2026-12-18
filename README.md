@@ -25,6 +25,8 @@ Flutter · Dart · Firebase Authentication · Cloud Firestore · Firestore Secur
 
 ## Dokümantasyon
 
+- [Proje genel bakışı](docs/01-project-overview.md)
+- [Fonksiyonel gereksinimler](docs/02-functional-requirements.md)
 - [Teknik mimari](docs/03-technical-architecture.md)
 - [PDD prompt arşivi](docs/prompts/README.md)
 - [Yapay zekâ geliştirme kuralları](AGENTS.md)
