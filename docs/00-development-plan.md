@@ -10,7 +10,7 @@ Her commit bir PDD promptuna karşılık gelir.
 | 1 | 18.12 | 1 | PDD-001 v1.1 | Mimari sadeleştirme, geliştirme planı | — | ✅ |
 | 1 | 18.12 | 2 | PDD-003 | Veritabanı tasarımı (18 koleksiyon) | — | ✅ |
 | 2 | 19.12 | 3 | PDD-004 | Firebase projesi ve bağlantı | — | ✅ |
-| 2 | 19.12 | 4 | PDD-005 | Modeller ve sabitler | — | ⏳ |
+| 2 | 19.12 | 4 | PDD-005 | Modeller ve sabitler | — | ✅ |
 | 3 | 20.12 | 5 | PDD-006 | Kimlik doğrulama | S01–S03 | ⏳ |
 | 3 | 20.12 | 6 | PDD-007 | Rol–yetki matrisi ve Security Rules | — | ⏳ |
 | 4 | 21.12 | 7 | PDD-008 | Ana sayfa, menü, profil, ayarlar, UI rehberi | S04–S06 | ⏳ |

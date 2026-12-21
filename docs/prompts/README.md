@@ -9,3 +9,4 @@ Arşivlenen promptların içeriği değiştirilmez; revizyonlar ayrı dosyada tu
 | PDD-002   | Proje Kapsamı ve Fonksiyonel Gereksinimler | Gereksinim analizi | Tamamlandı | [002-requirements-analysis.md](002-requirements-analysis.md) |
 | PDD-003 | Veritabanı Tasarımı | Veri modeli | Tamamlandı | [003-database-design.md](003-database-design.md) |
 | PDD-004 | Firebase Kurulumu ve Bağlantı | Backend | Tamamlandı | [004-firebase-setup.md](004-firebase-setup.md) |
+| PDD-005 | Veri Modelleri ve Sabitler | Veri katmanı | Tamamlandı | [005-models-and-constants.md](005-models-and-constants.md) |
