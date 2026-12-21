@@ -1,11 +1,24 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const SpotLightApp());
+import 'firebase_options.dart';
+import 'screens/firebase_check_screen.dart';
+import 'services/health_service.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  runApp(
+    SpotLightApp(home: FirebaseCheckScreen(service: HealthService())),
+  );
 }
 
 class SpotLightApp extends StatelessWidget {
-  const SpotLightApp({super.key});
+  const SpotLightApp({super.key, required this.home});
+
+  final Widget home;
 
   @override
   Widget build(BuildContext context) {
@@ -15,15 +28,7 @@ class SpotLightApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFE0A100)),
       ),
-      home: const Scaffold(
-        body: Center(
-          child: Text(
-            'SpotLight\nKurulum tamamlandı',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-          ),
-        ),
-      ),
+      home: home,
     );
   }
 }

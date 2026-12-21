@@ -1,0 +1,20 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // PDD-004: Başlangıç kuralları.
+    // Rol ve işlem bazlı tam yetki matrisi PDD-007'de yazılacaktır.
+
+    // Kayıt ekranında (S03) giriş yapmadan rol seçenekleri okunur.
+    match /roles/{roleId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Diğer tüm koleksiyonlar varsayılan olarak kapalıdır.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
