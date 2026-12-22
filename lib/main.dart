@@ -2,17 +2,14 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
 import 'firebase_options.dart';
-import 'screens/firebase_check_screen.dart';
-import 'services/health_service.dart';
+import 'screens/auth/splash_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  runApp(
-    SpotLightApp(home: FirebaseCheckScreen(service: HealthService())),
-  );
+  runApp(const SpotLightApp(home: SplashScreen()));
 }
 
 class SpotLightApp extends StatelessWidget {

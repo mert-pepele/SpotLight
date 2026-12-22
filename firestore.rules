@@ -3,13 +3,30 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // PDD-004: Başlangıç kuralları.
-    // Rol ve işlem bazlı tam yetki matrisi PDD-007'de yazılacaktır.
+    function signedIn() {
+      return request.auth != null;
+    }
 
-    // Kayıt ekranında (S03) giriş yapmadan rol seçenekleri okunur.
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    // Kayıt ekranında (S03) giriş yapmadan rol bilgileri okunur.
     match /roles/{roleId} {
       allow read: if true;
       allow write: if false;
+    }
+
+    // PDD-006: Kullanıcı yalnızca kendi kaydını okur ve kayıt sırasında oluşturur.
+    // BR-01: Kayıtta yalnızca viewer veya filmmaker rolü seçilebilir.
+    // Güncelleme ve diğer koleksiyonların kuralları PDD-007'de yazılacaktır.
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && request.resource.data.role in ['viewer', 'filmmaker']
+        && request.resource.data.isActive == true
+        && request.resource.data.email == request.auth.token.email;
+      allow update, delete: if false;
     }
 
     // Diğer tüm koleksiyonlar varsayılan olarak kapalıdır.

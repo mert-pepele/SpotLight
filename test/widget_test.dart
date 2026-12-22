@@ -1,45 +1,60 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:spotlight/main.dart';
-import 'package:spotlight/screens/firebase_check_screen.dart';
-import 'package:spotlight/services/health_service.dart';
+import 'package:spotlight/screens/auth/login_screen.dart';
+import 'package:spotlight/screens/auth/register_screen.dart';
 
-/// Gerçek Firebase'e bağlanmadan ekranı test etmek için sahte servis.
-class FakeHealthService implements HealthService {
-  FakeHealthService({this.shouldFail = false});
+Widget _wrap(Widget child) => MaterialApp(home: child);
 
-  final bool shouldFail;
+Future<void> _tapText(WidgetTester tester, String text) async {
+  final finder = find.text(text);
+  await tester.ensureVisible(finder);
+  await tester.tap(finder);
+}
 
-  @override
-  Future<int> countRoles() async {
-    if (shouldFail) throw Exception('ağ hatası');
-    return 6;
-  }
-
-  @override
-  Future<bool> isUsersCollectionProtected() async => true;
+Future<void> _enter(WidgetTester tester, String label, String value) async {
+  final finder = find.widgetWithText(TextFormField, label);
+  await tester.ensureVisible(finder);
+  await tester.enterText(finder, value);
 }
 
 void main() {
-  testWidgets('Bağlantı başarılıysa sonuç gösterilir', (tester) async {
-    await tester.pumpWidget(
-      SpotLightApp(home: FirebaseCheckScreen(service: FakeHealthService())),
-    );
-    await tester.pumpAndSettle();
+  testWidgets('Giriş formu boş gönderilince hata mesajları görünür',
+      (tester) async {
+    await tester.pumpWidget(_wrap(const LoginScreen()));
+    await _tapText(tester, 'Giriş yap');
+    await tester.pump();
 
-    expect(find.text('Firebase bağlantısı başarılı'), findsOneWidget);
-    expect(find.text('roles koleksiyonunda 6 kayıt var.'), findsOneWidget);
+    expect(find.text('E-posta zorunludur.'), findsOneWidget);
+    expect(find.text('Şifre zorunludur.'), findsOneWidget);
   });
 
-  testWidgets('Bağlantı hatasında tekrar dene butonu gösterilir', (tester) async {
-    await tester.pumpWidget(
-      SpotLightApp(
-        home: FirebaseCheckScreen(
-          service: FakeHealthService(shouldFail: true),
-        ),
-      ),
-    );
+  testWidgets('Giriş ekranından kayıt ekranına geçilir', (tester) async {
+    await tester.pumpWidget(_wrap(const LoginScreen()));
+    await _tapText(tester, 'Hesabın yok mu? Kayıt ol');
     await tester.pumpAndSettle();
 
-    expect(find.text('Tekrar dene'), findsOneWidget);
+    expect(find.text('Hesap oluştur'), findsOneWidget);
+  });
+
+  testWidgets('Kayıt formunda şifreler eşleşmezse hata verir', (tester) async {
+    await tester.pumpWidget(_wrap(const RegisterScreen()));
+    await _enter(tester, 'Ad soyad', 'Mert');
+    await _enter(tester, 'E-posta', 'mert@ornek.com');
+    await _enter(tester, 'Şifre', '123456');
+    await _enter(tester, 'Şifre (tekrar)', '654321');
+    await _tapText(tester, 'Kayıt ol');
+    await tester.pump();
+
+    expect(find.text('Şifreler eşleşmiyor.'), findsOneWidget);
+  });
+
+  testWidgets('Kayıtta yalnızca İzleyici ve Yapımcı seçilebilir (BR-01)',
+      (tester) async {
+    await tester.pumpWidget(_wrap(const RegisterScreen()));
+
+    expect(find.text('İzleyici'), findsOneWidget);
+    expect(find.text('Yapımcı'), findsOneWidget);
+    expect(find.text('Jüri'), findsNothing);
+    expect(find.text('Admin'), findsNothing);
   });
 }

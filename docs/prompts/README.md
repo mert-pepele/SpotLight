@@ -10,3 +10,4 @@ Arşivlenen promptların içeriği değiştirilmez; revizyonlar ayrı dosyada tu
 | PDD-003 | Veritabanı Tasarımı | Veri modeli | Tamamlandı | [003-database-design.md](003-database-design.md) |
 | PDD-004 | Firebase Kurulumu ve Bağlantı | Backend | Tamamlandı | [004-firebase-setup.md](004-firebase-setup.md) |
 | PDD-005 | Veri Modelleri ve Sabitler | Veri katmanı | Tamamlandı | [005-models-and-constants.md](005-models-and-constants.md) |
+| PDD-006 | Kimlik Doğrulama | AUTH | Tamamlandı | [006-authentication.md](006-authentication.md) |
