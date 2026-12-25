@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../core/constants/collections.dart';
+import '../core/theme/app_theme.dart';
 import '../models/user_models.dart';
 
 /// Giriş yapan kullanıcının bilgilerini, rolünü ve yetkilerini tutar.
@@ -21,7 +22,7 @@ class SessionService {
 
   bool hasRole(String roleCode) => _user?.role == roleCode;
 
-  /// Kullanıcı kaydını ve rolünü Firestore'dan yükler.
+  /// Kullanıcı kaydını ve rolünü Firestore'dan yükler, tema tercihini uygular.
   Future<AppUser> load(String uid) async {
     final firestore = FirebaseFirestore.instance;
 
@@ -39,6 +40,7 @@ class SessionService {
 
     _user = user;
     _role = roleData == null ? null : Role.fromMap(roleDoc.id, roleData);
+    AppTheme.applyUserPreference(user.darkMode);
     return user;
   }
 
@@ -49,5 +51,6 @@ class SessionService {
   void clear() {
     _user = null;
     _role = null;
+    AppTheme.applyUserPreference(false);
   }
 }

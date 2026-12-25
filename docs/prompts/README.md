@@ -12,3 +12,4 @@ Arşivlenen promptların içeriği değiştirilmez; revizyonlar ayrı dosyada tu
 | PDD-005 | Veri Modelleri ve Sabitler | Veri katmanı | Tamamlandı | [005-models-and-constants.md](005-models-and-constants.md) |
 | PDD-006 | Kimlik Doğrulama | AUTH | Tamamlandı | [006-authentication.md](006-authentication.md) |
 | PDD-007 | Rol–Yetki Matrisi ve Security Rules | ROLE | Tamamlandı | [007-authorization-rules.md](007-authorization-rules.md) |
+| PDD-008 | Ana Sayfa, Menü, Profil ve Ayarlar | USER | Tamamlandı | [008-home-profile-settings.md](008-home-profile-settings.md) |
