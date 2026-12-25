@@ -12,7 +12,7 @@ Her commit bir PDD promptuna karşılık gelir.
 | 2 | 19.12 | 3 | PDD-004 | Firebase projesi ve bağlantı | — | ✅ |
 | 2 | 19.12 | 4 | PDD-005 | Modeller ve sabitler | — | ✅ |
 | 3 | 20.12 | 5 | PDD-006 | Kimlik doğrulama | S01–S03 | ✅ |
-| 3 | 20.12 | 6 | PDD-007 | Rol–yetki matrisi ve Security Rules | — | ⏳ |
+| 3 | 20.12 | 6 | PDD-007 | Rol–yetki matrisi ve Security Rules | — | ✅ |
 | 4 | 21.12 | 7 | PDD-008 | Ana sayfa, menü, profil, ayarlar, UI rehberi | S04–S06 | ⏳ |
 | 4 | 21.12 | 8 | PDD-009 | Festival, dönem ve kategori yönetimi | S08–S10 | ⏳ |
 | 5 | 22.12 | 9 | PDD-010 | Filmler ve ekip üyeleri | S11–S13 | ⏳ |

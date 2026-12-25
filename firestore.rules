@@ -1,37 +1,303 @@
 rules_version = '2';
 
+// SpotLight — Firestore Security Rules
+// Rol–yetki matrisi: docs/06-authentication-authorization.md
+// Eşleşmeyen her istek varsayılan olarak reddedilir.
+
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // ---------- Yardımcı fonksiyonlar ----------
 
     function signedIn() {
       return request.auth != null;
     }
 
+    function uid() {
+      return request.auth.uid;
+    }
+
+    function docPath(collection, id) {
+      return /databases/$(database)/documents/$(collection)/$(id);
+    }
+
+    function me() {
+      return get(docPath('users', uid())).data;
+    }
+
+    // BR-02: Pasif kullanıcı hiçbir veriye erişemez.
+    function isActive() {
+      return signedIn()
+        && exists(docPath('users', uid()))
+        && me().isActive == true;
+    }
+
+    // Kullanıcı ve rol yönetimi doğrudan admin rolüne bağlıdır.
+    // Böylece roles koleksiyonu boşken veya bozulduğunda sistem kilitlenmez.
+    function isAdmin() {
+      return isActive() && me().role == 'admin';
+    }
+
+    // Merkezi yetki kontrolü: kullanıcının rolündeki permissions listesine bakar.
+    function can(permission) {
+      return isActive()
+        && exists(docPath('roles', me().role))
+        && get(docPath('roles', me().role)).data.permissions.hasAny([permission]);
+    }
+
     function isOwner(userId) {
-      return signedIn() && request.auth.uid == userId;
+      return signedIn() && uid() == userId;
     }
 
-    // Kayıt ekranında (S03) giriş yapmadan rol bilgileri okunur.
-    match /roles/{roleId} {
-      allow read: if true;
-      allow write: if false;
+    function changedOnly(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
     }
 
-    // PDD-006: Kullanıcı yalnızca kendi kaydını okur ve kayıt sırasında oluşturur.
-    // BR-01: Kayıtta yalnızca viewer veya filmmaker rolü seçilebilir.
-    // Güncelleme ve diğer koleksiyonların kuralları PDD-007'de yazılacaktır.
+    function editionOf(editionId) {
+      return get(docPath('editions', editionId)).data;
+    }
+
+    function validPoint(value) {
+      return value is int && value >= 1 && value <= 10;
+    }
+
+    // ---------- Kullanıcılar, roller, yetkiler ----------
+
     match /users/{userId} {
-      allow read: if isOwner(userId);
+      allow read: if isOwner(userId)
+        || can('user.manage') || can('jury.assign') || can('stats.view');
+
+      // BR-01: Kayıtta yalnızca viewer veya filmmaker.
       allow create: if isOwner(userId)
         && request.resource.data.role in ['viewer', 'filmmaker']
         && request.resource.data.isActive == true
         && request.resource.data.email == request.auth.token.email;
+
+      // Kullanıcı yalnızca kendi profil alanlarını değiştirir.
+      allow update: if isOwner(userId) && isActive()
+        && changedOnly(['fullName', 'bio', 'city', 'notificationsEnabled', 'darkMode', 'updatedAt']);
+
+      // Admin başkasının rolünü ve aktifliğini değiştirir (BR-13: kendisini değil).
+      allow update: if isAdmin() && !isOwner(userId)
+        && changedOnly(['role', 'isActive', 'updatedAt']);
+
+      allow delete: if false;
+    }
+
+    match /roles/{roleId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /permissions/{permissionId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // ---------- Festival, dönem, kategori ----------
+
+    match /festivals/{festivalId} {
+      allow read: if isActive();
+      allow write: if can('festival.manage');
+    }
+
+    // BR-14: Taslak dönemleri yalnızca yöneticiler görür.
+    match /editions/{editionId} {
+      allow read: if isActive()
+        && (resource.data.status != 'draft' || can('edition.manage'));
+      allow create, update: if can('edition.manage');
+      allow delete: if can('edition.manage') && resource.data.status == 'draft';
+    }
+
+    match /categories/{categoryId} {
+      allow read: if isActive();
+      allow write: if can('edition.manage');
+    }
+
+    // ---------- Film ve ekip ----------
+
+    match /films/{filmId} {
+      allow read: if isActive() && (
+        resource.data.isPublic == true
+        || resource.data.ownerId == uid()
+        || can('submission.review')
+        || can('score.submit')
+        || can('schedule.manage'));
+
+      allow create: if can('film.own')
+        && request.resource.data.ownerId == uid()
+        && request.resource.data.isPublic == false;
+
+      // BR-06: Yapımcı yalnızca kendi filmini düzenler; isPublic alanına dokunamaz.
+      allow update: if can('film.own')
+        && resource.data.ownerId == uid()
+        && request.resource.data.ownerId == uid()
+        && request.resource.data.isPublic == resource.data.isPublic;
+
+      // Ön eleme görevlisi seçkiye alınan filmi herkese açar.
+      allow update: if can('screening.decide')
+        && changedOnly(['isPublic', 'updatedAt']);
+
+      allow delete: if can('film.own') && resource.data.ownerId == uid();
+    }
+
+    match /crew_members/{memberId} {
+      allow read: if isActive();
+      allow create, update: if can('film.own')
+        && request.resource.data.ownerId == uid()
+        && get(docPath('films', request.resource.data.filmId)).data.ownerId == uid();
+      allow delete: if can('film.own') && resource.data.ownerId == uid();
+    }
+
+    // ---------- Başvuru ve ön eleme ----------
+
+    match /submissions/{submissionId} {
+      allow read: if isActive() && (
+        resource.data.ownerId == uid()
+        || can('submission.review')
+        || (can('score.submit') && resource.data.status == 'shortlisted'));
+
+      // Taslak oluşturma. BR-04: kimlik filmId_editionId. BR-03: dönem açık olmalı.
+      allow create: if can('submission.own')
+        && request.resource.data.ownerId == uid()
+        && request.resource.data.status == 'draft'
+        && submissionId == request.resource.data.filmId + '_' + request.resource.data.editionId
+        && get(docPath('films', request.resource.data.filmId)).data.ownerId == uid()
+        && editionOf(request.resource.data.editionId).status == 'open';
+
+      // Taslağı düzenleme veya gönderme. BR-03, BR-05
+      allow update: if can('submission.own')
+        && resource.data.ownerId == uid()
+        && resource.data.status == 'draft'
+        && request.resource.data.ownerId == uid()
+        && request.resource.data.filmId == resource.data.filmId
+        && request.resource.data.editionId == resource.data.editionId
+        && (request.resource.data.status == 'draft'
+          || (request.resource.data.status == 'submitted'
+            && editionOf(resource.data.editionId).status == 'open'
+            && request.time < editionOf(resource.data.editionId).submissionEnd));
+
+      // Geri çekme: yalnızca ön eleme başlamadan. FR-SUB-04
+      allow update: if can('submission.own')
+        && resource.data.ownerId == uid()
+        && resource.data.status == 'submitted'
+        && request.resource.data.status == 'withdrawn'
+        && changedOnly(['status', 'updatedAt'])
+        && editionOf(resource.data.editionId).status == 'open';
+
+      // Ön eleme kararı. BR-07
+      allow update: if can('screening.decide')
+        && resource.data.status == 'submitted'
+        && request.resource.data.status in ['shortlisted', 'rejected']
+        && changedOnly(['status', 'decidedAt', 'updatedAt'])
+        && editionOf(resource.data.editionId).status == 'screening';
+
+      allow delete: if can('submission.own')
+        && resource.data.ownerId == uid()
+        && resource.data.status == 'draft';
+    }
+
+    // Kimlik = submissionId (DI-02). Karar değiştirilemez.
+    match /screening_reviews/{submissionId} {
+      allow read: if isActive() && (
+        can('submission.review')
+        || get(docPath('submissions', submissionId)).data.ownerId == uid());
+
+      // BR-07: Reddetme kararında not zorunlu.
+      allow create: if can('screening.decide')
+        && request.resource.data.screenerId == uid()
+        && request.resource.data.submissionId == submissionId
+        && (request.resource.data.decision == 'shortlisted'
+          || (request.resource.data.decision == 'rejected'
+            && request.resource.data.note is string
+            && request.resource.data.note.size() > 0));
+
       allow update, delete: if false;
     }
 
-    // Diğer tüm koleksiyonlar varsayılan olarak kapalıdır.
-    match /{document=**} {
-      allow read, write: if false;
+    // ---------- Jüri ----------
+
+    match /jury_assignments/{assignmentId} {
+      allow read: if isActive()
+        && (can('jury.assign') || resource.data.juryId == uid());
+
+      // DI-04 ve yalnızca jüri rolündeki kullanıcılar atanabilir.
+      allow create: if can('jury.assign')
+        && assignmentId == request.resource.data.editionId + '_'
+          + request.resource.data.categoryId + '_' + request.resource.data.juryId
+        && get(docPath('users', request.resource.data.juryId)).data.role == 'jury';
+
+      allow delete: if can('jury.assign');
+      allow update: if false;
+    }
+
+    // BR-08, BR-09, BR-10, DI-03, DI-10
+    match /scores/{scoreId} {
+      allow read: if isActive()
+        && (can('score.view_all') || resource.data.juryId == uid());
+
+      allow create, update: if can('score.submit')
+        && request.resource.data.juryId == uid()
+        && (resource == null || resource.data.juryId == uid())
+        && scoreId == request.resource.data.submissionId + '_' + uid()
+        && exists(docPath('jury_assignments',
+             request.resource.data.editionId + '_' + request.resource.data.categoryId + '_' + uid()))
+        && get(docPath('submissions', request.resource.data.submissionId)).data.status == 'shortlisted'
+        && editionOf(request.resource.data.editionId).status == 'judging'
+        && validPoint(request.resource.data.story)
+        && validPoint(request.resource.data.direction)
+        && validPoint(request.resource.data.cinematography)
+        && validPoint(request.resource.data.sound)
+        && validPoint(request.resource.data.impact);
+
+      allow delete: if false;
+    }
+
+    match /awards/{awardId} {
+      allow read: if isActive();
+      allow write: if can('award.manage');
+    }
+
+    // ---------- Program ----------
+
+    match /venues/{venueId} {
+      allow read: if isActive();
+      allow write: if can('venue.manage');
+    }
+
+    match /screenings/{screeningId} {
+      allow read: if isActive();
+      allow write: if can('schedule.manage');
+    }
+
+    // ---------- Kişisel veriler ----------
+
+    // DI-05: Kimlik userId_filmId
+    match /favorites/{favoriteId} {
+      allow read: if isActive() && resource.data.userId == uid();
+      allow create: if isActive()
+        && request.resource.data.userId == uid()
+        && favoriteId == uid() + '_' + request.resource.data.filmId;
+      allow delete: if isActive() && resource.data.userId == uid();
+      allow update: if false;
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if isActive() && resource.data.userId == uid();
+      allow create: if isActive()
+        && (request.resource.data.userId == uid() || can('notification.send'))
+        && request.resource.data.isRead == false;
+      allow update: if isActive()
+        && resource.data.userId == uid()
+        && changedOnly(['isRead']);
+      allow delete: if isActive() && resource.data.userId == uid();
+    }
+
+    // Denetim kayıtları değiştirilemez ve silinemez.
+    match /audit_logs/{logId} {
+      allow read: if can('audit.view');
+      allow create: if isActive() && request.resource.data.actorId == uid();
+      allow update, delete: if false;
     }
   }
 }

@@ -32,6 +32,7 @@ Flutter · Dart · Firebase Authentication · Cloud Firestore · Firestore Secur
 - [PDD prompt arşivi](docs/prompts/README.md)
 - [Yapay zekâ geliştirme kuralları](AGENTS.md)
 - [Veritabanı tasarımı](docs/04-database-design.md)
+- [Kimlik doğrulama ve yetkilendirme](docs/06-authentication-authorization.md)
 
 ## Çalıştırma
 
