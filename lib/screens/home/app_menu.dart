@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/permissions.dart';
 import '../common/coming_soon_screen.dart';
+import '../festival/edition_list_screen.dart';
 import '../profile/profile_screen.dart';
 import '../profile/settings_screen.dart';
 
@@ -42,11 +43,12 @@ class AppMenuItem {
 
 /// Bkz. docs/05-ui-ux-guidelines.md §4
 final List<AppMenuItem> appMenuItems = [
-  const AppMenuItem(
+  AppMenuItem(
     title: 'Festival Dönemleri',
     icon: Icons.festival_outlined,
     group: MenuGroup.general,
     plannedIn: 'PDD-009',
+    builder: (_) => const EditionListScreen(),
   ),
   const AppMenuItem(
     title: 'Gösterim Programı',

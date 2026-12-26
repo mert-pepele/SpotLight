@@ -92,6 +92,22 @@ class Edition {
 
   bool get isAcceptingSubmissions => acceptsSubmissionsAt(DateTime.now());
 
+  Edition copyWith({String? id, EditionStatus? status}) {
+    return Edition(
+      id: id ?? this.id,
+      festivalId: festivalId,
+      festivalName: festivalName,
+      year: year,
+      title: title,
+      status: status ?? this.status,
+      submissionStart: submissionStart,
+      submissionEnd: submissionEnd,
+      festivalStart: festivalStart,
+      festivalEnd: festivalEnd,
+      createdBy: createdBy,
+    );
+  }
+
   Map<String, dynamic> toMap() {
     return {
       'festivalId': festivalId,
