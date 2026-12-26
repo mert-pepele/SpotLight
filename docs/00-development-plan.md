@@ -17,7 +17,7 @@ yeniden tarihlendirildi. 03.01 tampon gün olarak bırakıldı.
 | 25.12 | 6 | PDD-007 | Rol–yetki matrisi ve Security Rules | — | ✅ |
 | 25.12 | 7 | PDD-008 | Ana sayfa, menü, profil, ayarlar, UI rehberi | S04–S06 | ✅ |
 | 26.12 | 8 | PDD-009 | Festival, dönem ve kategori yönetimi | S08–S10 | ✅ |
-| 26.12 | 9 | PDD-010 | Filmler ve ekip üyeleri | S11–S13 | ⏳ |
+| 26.12 | 9 | PDD-010 | Filmler ve ekip üyeleri | S11–S13 | ✅ |
 | 27.12 | 10 | PDD-011 | Başvurular | S14–S15 | ⏳ |
 | 28.12 | 11 | PDD-012 | Ön eleme, bildirim ve denetim kaydı servisleri | S16–S17 | ⏳ |
 | 28.12 | 12 | PDD-013 | Jüri atama | S18 | ⏳ |

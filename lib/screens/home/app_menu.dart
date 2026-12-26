@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/permissions.dart';
 import '../common/coming_soon_screen.dart';
 import '../festival/edition_list_screen.dart';
+import '../film/film_list_screen.dart';
 import '../profile/profile_screen.dart';
 import '../profile/settings_screen.dart';
 
@@ -68,12 +69,13 @@ final List<AppMenuItem> appMenuItems = [
     group: MenuGroup.general,
     plannedIn: 'PDD-017',
   ),
-  const AppMenuItem(
+  AppMenuItem(
     title: 'Filmlerim',
     icon: Icons.movie_outlined,
     group: MenuGroup.general,
     plannedIn: 'PDD-010',
     permission: AppPermissions.filmOwn,
+    builder: (_) => const FilmListScreen(),
   ),
   const AppMenuItem(
     title: 'Başvurularım',

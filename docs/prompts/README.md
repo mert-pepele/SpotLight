@@ -14,3 +14,4 @@ Arşivlenen promptların içeriği değiştirilmez; revizyonlar ayrı dosyada tu
 | PDD-007 | Rol–Yetki Matrisi ve Security Rules | ROLE | Tamamlandı | [007-authorization-rules.md](007-authorization-rules.md) |
 | PDD-008 | Ana Sayfa, Menü, Profil ve Ayarlar | USER | Tamamlandı | [008-home-profile-settings.md](008-home-profile-settings.md) |
 | PDD-009 | Festival, Dönem ve Kategori Yönetimi | FEST | Tamamlandı | [009-festival-edition-category.md](009-festival-edition-category.md) |
+| PDD-010 | Filmler ve Ekip Üyeleri | FILM | Tamamlandı | [010-films-and-crew.md](010-films-and-crew.md) |

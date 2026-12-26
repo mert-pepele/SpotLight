@@ -57,6 +57,23 @@ class Film {
     'Deneysel',
   ];
 
+  Film copyWith({String? id}) {
+    return Film(
+      id: id ?? this.id,
+      ownerId: ownerId,
+      ownerName: ownerName,
+      title: title,
+      synopsis: synopsis,
+      durationMinutes: durationMinutes,
+      productionYear: productionYear,
+      language: language,
+      genre: genre,
+      videoUrl: videoUrl,
+      isPublic: isPublic,
+      posterUrl: posterUrl,
+    );
+  }
+
   Map<String, dynamic> toMap() {
     return {
       'ownerId': ownerId,
