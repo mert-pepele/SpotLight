@@ -15,3 +15,4 @@ Arşivlenen promptların içeriği değiştirilmez; revizyonlar ayrı dosyada tu
 | PDD-008 | Ana Sayfa, Menü, Profil ve Ayarlar | USER | Tamamlandı | [008-home-profile-settings.md](008-home-profile-settings.md) |
 | PDD-009 | Festival, Dönem ve Kategori Yönetimi | FEST | Tamamlandı | [009-festival-edition-category.md](009-festival-edition-category.md) |
 | PDD-010 | Filmler ve Ekip Üyeleri | FILM | Tamamlandı | [010-films-and-crew.md](010-films-and-crew.md) |
+| PDD-011 | Başvurular | SUB | Tamamlandı | [011-submissions.md](011-submissions.md) |
