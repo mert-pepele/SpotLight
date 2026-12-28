@@ -4,6 +4,7 @@ import '../../core/constants/permissions.dart';
 import '../common/coming_soon_screen.dart';
 import '../festival/edition_list_screen.dart';
 import '../film/film_list_screen.dart';
+import '../jury/jury_assignment_screen.dart';
 import '../profile/profile_screen.dart';
 import '../profile/settings_screen.dart';
 import '../screening/screening_queue_screen.dart';
@@ -102,12 +103,13 @@ final List<AppMenuItem> appMenuItems = [
     plannedIn: 'PDD-014',
     permission: AppPermissions.scoreSubmit,
   ),
-  const AppMenuItem(
+  AppMenuItem(
     title: 'Jüri Atama',
     icon: Icons.group_add_outlined,
     group: MenuGroup.management,
     plannedIn: 'PDD-013',
     permission: AppPermissions.juryAssign,
+    builder: (_) => const JuryAssignmentScreen(),
   ),
   const AppMenuItem(
     title: 'Ödül Yönetimi',
