@@ -19,7 +19,7 @@ yeniden tarihlendirildi. 03.01 tampon gün olarak bırakıldı.
 | 26.12 | 8 | PDD-009 | Festival, dönem ve kategori yönetimi | S08–S10 | ✅ |
 | 26.12 | 9 | PDD-010 | Filmler ve ekip üyeleri | S11–S13 | ✅ |
 | 27.12 | 10 | PDD-011 | Başvurular | S14–S15 | ✅ |
-| 28.12 | 11 | PDD-012 | Ön eleme, bildirim ve denetim kaydı servisleri | S16–S17 | ⏳ |
+| 28.12 | 11 | PDD-012 | Ön eleme, bildirim ve denetim kaydı servisleri | S16–S17 | ✅ |
 | 28.12 | 12 | PDD-013 | Jüri atama | S18 | ⏳ |
 | 29.12 | 13 | PDD-014 | Jüri puanlama | S19–S20 | ⏳ |
 | 30.12 | 14 | PDD-015 | Ödül yönetimi ve sonuçlar | S21 | ⏳ |

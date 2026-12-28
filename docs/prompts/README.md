@@ -16,3 +16,4 @@ Arşivlenen promptların içeriği değiştirilmez; revizyonlar ayrı dosyada tu
 | PDD-009 | Festival, Dönem ve Kategori Yönetimi | FEST | Tamamlandı | [009-festival-edition-category.md](009-festival-edition-category.md) |
 | PDD-010 | Filmler ve Ekip Üyeleri | FILM | Tamamlandı | [010-films-and-crew.md](010-films-and-crew.md) |
 | PDD-011 | Başvurular | SUB | Tamamlandı | [011-submissions.md](011-submissions.md) |
+| PDD-012 | Ön Eleme, Bildirim ve Denetim Kaydı | SCR, NOTIF | Tamamlandı | [012-screening.md](012-screening.md) |

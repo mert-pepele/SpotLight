@@ -6,6 +6,7 @@ import '../festival/edition_list_screen.dart';
 import '../film/film_list_screen.dart';
 import '../profile/profile_screen.dart';
 import '../profile/settings_screen.dart';
+import '../screening/screening_queue_screen.dart';
 import '../submission/submission_list_screen.dart';
 
 enum MenuGroup {
@@ -86,12 +87,13 @@ final List<AppMenuItem> appMenuItems = [
     permission: AppPermissions.submissionOwn,
     builder: (_) => const SubmissionListScreen(),
   ),
-  const AppMenuItem(
+  AppMenuItem(
     title: 'Ön Eleme Kuyruğu',
     icon: Icons.fact_check_outlined,
     group: MenuGroup.management,
     plannedIn: 'PDD-012',
     permission: AppPermissions.submissionReview,
+    builder: (_) => const ScreeningQueueScreen(),
   ),
   const AppMenuItem(
     title: 'Jüri Değerlendirme',
