@@ -40,5 +40,5 @@ bazlı Security Rules yaz ve rolleri veritabanına yükle.
 
 - Durum: Tamamlandı
 - `flutter analyze`: No issues found
-- `flutter test`: TEST_SAYISI test geçti
+- `flutter test`: 25 test geçti
 - Commit: `PDD-007 - Rol–yetki matrisi, Security Rules ve rollerin yüklenmesi`

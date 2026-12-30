@@ -51,5 +51,5 @@ ekranını geliştir. Arayüz kurallarını `docs/05-ui-ux-guidelines.md` dosyas
 
 - Durum: Tamamlandı
 - `flutter analyze`: No issues found
-- `flutter test`: TEST_SAYISI test geçti
+- `flutter test`: 29 test geçti
 - Commit: `PDD-008 - Rol bazlı ana sayfa, menü, profil ve ayarlar`

@@ -87,5 +87,5 @@ Form doğrulamaları `Validators` sınıfından gelir.
 
 - Durum: Tamamlandı
 - `flutter analyze`: No issues found
-- `flutter test`: TEST_SAYISI test geçti
+- `flutter test`: 21 test geçti
 - Commit: `PDD-006 - Kayıt, giriş, açılış ekranları ve oturum yönetimi`

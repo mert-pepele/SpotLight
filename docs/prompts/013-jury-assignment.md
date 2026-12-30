@@ -61,5 +61,5 @@ atamayı kaldırmasını sağla. Atanan jüri üyesine uygulama içi bildirim g�
 
 - Durum: Tamamlandı
 - `flutter analyze`: No issues found
-- `flutter test`: TEST_SAYISI test geçti
+- `flutter test`: 56 test geçti
 - Commit: `PDD-013 - Jüri atama`

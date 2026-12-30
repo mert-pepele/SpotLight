@@ -58,5 +58,5 @@ verene ve `score.view_all` yetkisine açıktır. Silme kapalıdır.
 
 - Durum: Tamamlandı
 - `flutter analyze`: No issues found
-- `flutter test`: TEST_SAYISI test geçti
+- `flutter test`: 60 test geçti
 - Commit: `PDD-014 - Jüri puanlama`

@@ -61,5 +61,5 @@ uygulama içi bildirim gönder. Direktör ve Admin kuyruğu görüntüler, karar
 
 - Durum: Tamamlandı
 - `flutter analyze`: No issues found
-- `flutter test`: TEST_SAYISI test geçti
+- `flutter test`: 53 test geçti
 - Commit: `PDD-012 - Ön eleme, bildirim ve denetim kaydı`

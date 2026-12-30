@@ -63,5 +63,5 @@ S13'teki başvuru butonu PDD-011'in, favori butonu PDD-017'nin kapsamındadır.
 
 - Durum: Tamamlandı
 - `flutter analyze`: No issues found
-- `flutter test`: TEST_SAYISI test geçti
+- `flutter test`: 37 test geçti
 - Commit: `PDD-010 - Filmler ve ekip üyeleri`

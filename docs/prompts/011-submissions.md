@@ -62,5 +62,5 @@ zaman `ownerId == uid` filtresi içerir.
 
 - Durum: Tamamlandı
 - `flutter analyze`: No issues found
-- `flutter test`: TEST_SAYISI test geçti
+- `flutter test`: 47 test geçti
 - Commit: `PDD-011 - Başvuru oluşturma, gönderme ve geri çekme`

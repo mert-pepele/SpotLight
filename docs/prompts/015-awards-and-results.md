@@ -62,5 +62,5 @@ kazanan seçmesini ve sonuçları yayınlayarak dönemi tamamlamasını sağla. 
 
 - Durum: Tamamlandı
 - `flutter analyze`: No issues found
-- `flutter test`: TEST_SAYISI test geçti
+- `flutter test`: 66 test geçti
 - Commit: `PDD-015 - Ödül yönetimi ve sonuçların yayınlanması`
