@@ -9,6 +9,8 @@ import '../jury/jury_assignment_screen.dart';
 import '../jury/jury_evaluation_screen.dart';
 import '../profile/profile_screen.dart';
 import '../profile/settings_screen.dart';
+import '../program/program_screen.dart';
+import '../program/venue_management_screen.dart';
 import '../screening/screening_queue_screen.dart';
 import '../submission/submission_list_screen.dart';
 
@@ -56,11 +58,12 @@ final List<AppMenuItem> appMenuItems = [
     plannedIn: 'PDD-009',
     builder: (_) => const EditionListScreen(),
   ),
-  const AppMenuItem(
+  AppMenuItem(
     title: 'Gösterim Programı',
     icon: Icons.event_outlined,
     group: MenuGroup.general,
     plannedIn: 'PDD-016',
+    builder: (_) => const ProgramScreen(),
   ),
   const AppMenuItem(
     title: 'Keşfet',
@@ -122,12 +125,13 @@ final List<AppMenuItem> appMenuItems = [
     permission: AppPermissions.awardManage,
     builder: (_) => const AwardManagementScreen(),
   ),
-  const AppMenuItem(
+  AppMenuItem(
     title: 'Mekan Yönetimi',
     icon: Icons.location_on_outlined,
     group: MenuGroup.management,
     plannedIn: 'PDD-016',
     permission: AppPermissions.venueManage,
+    builder: (_) => const VenueManagementScreen(),
   ),
   const AppMenuItem(
     title: 'İstatistikler',
