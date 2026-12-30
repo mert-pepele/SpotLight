@@ -6,6 +6,7 @@ import '../core/utils/app_exception.dart';
 import '../models/festival_models.dart';
 import '../models/system_models.dart';
 import 'audit_service.dart';
+import 'award_service.dart';
 
 /// Festival, dönem ve kategori işlemleri. Bkz. FR-FEST-01 – 06
 class FestivalService {
@@ -86,7 +87,7 @@ class FestivalService {
     return edition;
   }
 
-  /// FR-FEST-03: Durum yalnızca ileri taşınır ve denetim kaydına yazılır.
+
   Future<Edition> advanceStatus(Edition edition) async {
     final next = edition.status.next;
     if (next == null) throw const AppException('Dönem zaten tamamlandı.');
@@ -100,7 +101,11 @@ class FestivalService {
       targetId: edition.id,
       details: '${edition.title}: ${edition.status.label} → ${next.label}',
     );
-    return edition.copyWith(status: next);
+    final updated = edition.copyWith(status: next);
+    if (next == EditionStatus.completed) {
+      await AwardService(firestore: _firestore).notifyResults(updated);
+    }
+    return updated;
   }
 
   /// FR-FEST-04, DI-07: Yalnızca taslak ve başvurusu olmayan dönem silinir.

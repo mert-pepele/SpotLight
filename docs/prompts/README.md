@@ -19,3 +19,4 @@ Arşivlenen promptların içeriği değiştirilmez; revizyonlar ayrı dosyada tu
 | PDD-012 | Ön Eleme, Bildirim ve Denetim Kaydı | SCR, NOTIF | Tamamlandı | [012-screening.md](012-screening.md) |
 | PDD-013 | Jüri Atama | JURY | Tamamlandı | [013-jury-assignment.md](013-jury-assignment.md) |
 | PDD-014 | Jüri Puanlama | JURY | Tamamlandı | [014-jury-scoring.md](014-jury-scoring.md) |
+| PDD-015 | Ödül Yönetimi ve Sonuçlar | AWD | Tamamlandı | [015-awards-and-results.md](015-awards-and-results.md) |

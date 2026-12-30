@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/permissions.dart';
+import '../award/award_management_screen.dart';
 import '../common/coming_soon_screen.dart';
 import '../festival/edition_list_screen.dart';
 import '../film/film_list_screen.dart';
@@ -113,12 +114,13 @@ final List<AppMenuItem> appMenuItems = [
     permission: AppPermissions.juryAssign,
     builder: (_) => const JuryAssignmentScreen(),
   ),
-  const AppMenuItem(
+  AppMenuItem(
     title: 'Ödül Yönetimi',
     icon: Icons.emoji_events_outlined,
     group: MenuGroup.management,
     plannedIn: 'PDD-015',
     permission: AppPermissions.awardManage,
+    builder: (_) => const AwardManagementScreen(),
   ),
   const AppMenuItem(
     title: 'Mekan Yönetimi',

@@ -4,6 +4,8 @@ import '../../core/constants/permissions.dart';
 import '../../core/constants/statuses.dart';
 import '../../core/utils/date_utils.dart';
 import '../../models/festival_models.dart';
+import '../../models/jury_models.dart';
+import '../../services/award_service.dart';
 import '../../services/festival_service.dart';
 import '../../services/session_service.dart';
 import '../../widgets/confirm_dialog.dart';
@@ -11,7 +13,7 @@ import '../../widgets/state_views.dart';
 import '../../widgets/status_chip.dart';
 import 'edition_form_screen.dart';
 
-/// S09 — Dönem detayı (FR-FEST-03, FR-FEST-04, FR-FEST-06).
+/// S09 — Dönem detayı (FR-FEST-03, FR-FEST-04, FR-FEST-06, FR-AWD-03).
 class EditionDetailScreen extends StatefulWidget {
   const EditionDetailScreen({super.key, required this.editionId});
 
@@ -23,9 +25,11 @@ class EditionDetailScreen extends StatefulWidget {
 
 class _EditionDetailScreenState extends State<EditionDetailScreen> {
   late final FestivalService _service = FestivalService();
+  late final AwardService _awardService = AwardService();
   final SessionService _session = SessionService.instance;
   Edition? _edition;
   List<FilmCategory> _categories = [];
+  List<Award> _awards = [];
   bool _isLoading = true;
   bool _isWorking = false;
   String? _errorMessage;
@@ -35,7 +39,8 @@ class _EditionDetailScreenState extends State<EditionDetailScreen> {
     EditionStatus.screening: 'Başvurular kapanacak ve ön eleme başlayacak.',
     EditionStatus.judging:
         'Ön eleme bitecek ve jüri değerlendirmesi başlayacak.',
-    EditionStatus.completed: 'Sonuçlar ve ödüller herkese açıklanacak.',
+    EditionStatus.completed:
+        'Sonuçlar ve ödüller herkese açıklanacak, katılımcılara bildirim gidecek.',
   };
 
   bool get _canManage => _session.can(AppPermissions.editionManage);
@@ -54,10 +59,14 @@ class _EditionDetailScreenState extends State<EditionDetailScreen> {
     try {
       final edition = await _service.getEdition(widget.editionId);
       final categories = await _service.getCategories(widget.editionId);
+      final awards = edition.status == EditionStatus.completed
+          ? await _awardService.getAwards(widget.editionId)
+          : <Award>[];
       if (!mounted) return;
       setState(() {
         _edition = edition;
         _categories = categories;
+        _awards = awards;
       });
     } on Exception catch (error) {
       if (!mounted) return;
@@ -114,12 +123,10 @@ class _EditionDetailScreenState extends State<EditionDetailScreen> {
     );
     if (!confirmed || !mounted) return;
     await _runAction(() async {
-      final updated = await _service.advanceStatus(edition);
+      await _service.advanceStatus(edition);
       if (!mounted) return;
-      setState(() {
-        _edition = updated;
-      });
       _showMessage('Dönem durumu "${next.label}" oldu.');
+      await _load();
     });
   }
 
@@ -143,6 +150,15 @@ class _EditionDetailScreenState extends State<EditionDetailScreen> {
   void _showMessage(String message) {
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  String _categoryName(String? categoryId) {
+    if (categoryId == null) return 'Genel';
+    return _categories
+            .where((category) => category.id == categoryId)
+            .firstOrNull
+            ?.name ??
+        'Kategori';
   }
 
   @override
@@ -229,6 +245,29 @@ class _EditionDetailScreenState extends State<EditionDetailScreen> {
                 ),
               ),
             ),
+          ],
+          if (edition.status == EditionStatus.completed) ...[
+            const SizedBox(height: 24),
+            Text('Ödüller', style: theme.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            if (_awards.isEmpty)
+              const Text('Bu dönem için ödül açıklanmadı.')
+            else
+              ..._awards.map(
+                (award) => Card(
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.emoji_events,
+                      color: Colors.amber.shade700,
+                    ),
+                    title: Text(award.name),
+                    subtitle: Text(
+                      '${_categoryName(award.categoryId)} · '
+                      '${award.winnerFilmTitle ?? 'Kazanan yok'}',
+                    ),
+                  ),
+                ),
+              ),
           ],
           const SizedBox(height: 24),
           Text('Kategoriler', style: theme.textTheme.titleMedium),
