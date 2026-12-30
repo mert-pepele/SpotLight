@@ -50,14 +50,14 @@ S13'teki başvuru butonu PDD-011'in, favori butonu PDD-017'nin kapsamındadır.
 
 | No | Senaryo | Tür | Sonuç |
 |---|---|---|---|
-| T-FILM-01 | Boş formda zorunlu alan hataları görünür | Widget testi | |
-| T-FILM-02 | Geçersiz video bağlantısı reddedilir | Widget testi | |
-| T-FILM-03 | Poster yoksa yer tutucu gösterilir | Widget testi | |
-| T-FILM-04 | Yapımcı film ekler, Filmlerim'de görünür | Manuel | |
-| T-FILM-05 | Filme iki ekip üyesi eklenir, detayda görünür | Manuel | |
-| T-FILM-06 | Film düzenlenir | Manuel | |
-| T-FILM-07 | Başvurusu olmayan film silinir | Manuel | |
-| T-FILM-08 | İzleyici menüsünde Filmlerim görünmez | Manuel | |
+| T-FILM-01 | Boş formda zorunlu alan hataları görünür | Widget testi |✅|
+| T-FILM-02 | Geçersiz video bağlantısı reddedilir | Widget testi |✅|
+| T-FILM-03 | Poster yoksa yer tutucu gösterilir | Widget testi |✅|
+| T-FILM-04 | Yapımcı film ekler, Filmlerim'de görünür | Manuel |✅|
+| T-FILM-05 | Filme iki ekip üyesi eklenir, detayda görünür | Manuel |✅|
+| T-FILM-06 | Film düzenlenir | Manuel |✅|
+| T-FILM-07 | Başvurusu olmayan film silinir | Manuel |✅|
+| T-FILM-08 | İzleyici menüsünde Filmlerim görünmez | Manuel |✅|
 
 ## 8. Sonuç
 

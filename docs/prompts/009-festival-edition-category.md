@@ -55,16 +55,16 @@ güncellenmesini ve silinmesini; dönem durumunun ileri taşınmasını sağla.
 
 | No | Senaryo | Tür | Sonuç |
 |---|---|---|---|
-| T-FEST-01 | Tutarlı dönem tarihleri kabul edilir | Birim testi | ✅ |
-| T-FEST-02 | Başvuru bitişi başlangıçtan önce olamaz | Birim testi | ✅ |
-| T-FEST-03 | Başvurular festivalden önce kapanmalı | Birim testi | ✅ |
-| T-FEST-04 | Durum etiketi Türkçe gösterilir | Widget testi | ✅ |
-| T-FEST-05 | Onay diyaloğu onaylanınca true döner | Widget testi | ✅ |
-| T-FEST-06 | Admin festival oluşturur | Manuel | |
-| T-FEST-07 | Admin dönem ve 3 kategori oluşturur | Manuel | |
-| T-FEST-08 | Yapımcı taslak dönemi görmez, "Yeni dönem" butonunu görmez | Manuel | |
-| T-FEST-09 | Dönem "Başvuruya açık" yapılır, `audit_logs` kaydı oluşur | Manuel | |
-| T-FEST-10 | Taslak dönem silinir | Manuel | |
+| T-FEST-01 | Tutarlı dönem tarihleri kabul edilir | Birim testi |✅|
+| T-FEST-02 | Başvuru bitişi başlangıçtan önce olamaz | Birim testi |✅|
+| T-FEST-03 | Başvurular festivalden önce kapanmalı | Birim testi |✅|
+| T-FEST-04 | Durum etiketi Türkçe gösterilir | Widget testi |✅|
+| T-FEST-05 | Onay diyaloğu onaylanınca true döner | Widget testi |✅|
+| T-FEST-06 | Admin festival oluşturur | Manuel |✅|
+| T-FEST-07 | Admin dönem ve 3 kategori oluşturur | Manuel |✅|
+| T-FEST-08 | Yapımcı taslak dönemi görmez, "Yeni dönem" butonunu görmez | Manuel |✅|
+| T-FEST-09 | Dönem "Başvuruya açık" yapılır, `audit_logs` kaydı oluşur | Manuel |✅|
+| T-FEST-10 | Taslak dönem silinir | Manuel |✅|
 
 ## 9. Sonuç
 

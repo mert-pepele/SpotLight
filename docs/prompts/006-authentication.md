@@ -73,15 +73,15 @@ Form doğrulamaları `Validators` sınıfından gelir.
 
 | No | Senaryo | Tür | Sonuç |
 |---|---|---|---|
-| T-AUTH-01 | Boş giriş formunda hata mesajları görünür | Widget testi | |
-| T-AUTH-02 | Girişten kayıt ekranına geçilir | Widget testi | |
-| T-AUTH-03 | Kayıtta şifreler eşleşmezse hata verir | Widget testi | |
-| T-AUTH-04 | Kayıtta yalnızca İzleyici ve Yapımcı seçilebilir | Widget testi | |
-| T-AUTH-05 | Yeni kullanıcı kaydolur, Firestore'da `users` kaydı oluşur | Manuel (emülatör) | |
-| T-AUTH-06 | Yanlış şifreyle girişte "E-posta veya şifre hatalı." görünür | Manuel | |
-| T-AUTH-07 | Çıkış yapılır, tekrar giriş yapılır | Manuel | |
-| T-AUTH-08 | Uygulama kapatılıp açılınca oturum korunur | Manuel | |
-| T-AUTH-09 | Şifre sıfırlama e-postası gelir | Manuel | |
+| T-AUTH-01 | Boş giriş formunda hata mesajları görünür | Widget testi |✅|
+| T-AUTH-02 | Girişten kayıt ekranına geçilir | Widget testi |✅|
+| T-AUTH-03 | Kayıtta şifreler eşleşmezse hata verir | Widget testi |✅|
+| T-AUTH-04 | Kayıtta yalnızca İzleyici ve Yapımcı seçilebilir | Widget testi |✅|
+| T-AUTH-05 | Yeni kullanıcı kaydolur, Firestore'da `users` kaydı oluşur | Manuel (emülatör) |✅|
+| T-AUTH-06 | Yanlış şifreyle girişte "E-posta veya şifre hatalı." görünür | Manuel |✅|
+| T-AUTH-07 | Çıkış yapılır, tekrar giriş yapılır | Manuel |✅|
+| T-AUTH-08 | Uygulama kapatılıp açılınca oturum korunur | Manuel |✅|
+| T-AUTH-09 | Şifre sıfırlama e-postası gelir | Manuel |✅|
 
 ## 10. Sonuç
 

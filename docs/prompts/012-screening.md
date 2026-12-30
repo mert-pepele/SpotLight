@@ -48,14 +48,14 @@ uygulama içi bildirim gönder. Direktör ve Admin kuyruğu görüntüler, karar
 
 | No | Senaryo | Tür | Sonuç |
 |---|---|---|---|
-| T-SCR-01–06 | Karar doğrulama kuralları | Birim testi | |
-| T-SCR-07 | Ön eleme görevlisi kuyrukta 2 bekleyen başvuru görür | Manuel | |
-| T-SCR-08 | Başvuru seçkiye alınır; film "Seçkide" olur | Manuel | |
-| T-SCR-09 | Notsuz reddetme engellenir, notlu reddetme kaydedilir | Manuel | |
-| T-SCR-10 | Yapımcı başvuru detayında kararı ve notu görür | Manuel | |
-| T-SCR-11 | `notifications` ve `audit_logs` kayıtları oluşur | Manuel (Console) | |
-| T-SCR-12 | Admin kuyruğu görür, karar paneli görmez | Manuel | |
-| T-SCR-13 | Ön eleme başladıktan sonra yapımcı geri çekme butonunu görmez | Manuel | |
+| T-SCR-01–06 | Karar doğrulama kuralları | Birim testi |✅|
+| T-SCR-07 | Ön eleme görevlisi kuyrukta 2 bekleyen başvuru görür | Manuel |✅|
+| T-SCR-08 | Başvuru seçkiye alınır; film "Seçkide" olur | Manuel |✅|
+| T-SCR-09 | Notsuz reddetme engellenir, notlu reddetme kaydedilir | Manuel |✅|
+| T-SCR-10 | Yapımcı başvuru detayında kararı ve notu görür | Manuel |✅|
+| T-SCR-11 | `notifications` ve `audit_logs` kayıtları oluşur | Manuel (Console) |✅|
+| T-SCR-12 | Admin kuyruğu görür, karar paneli görmez | Manuel |✅|
+| T-SCR-13 | Ön eleme başladıktan sonra yapımcı geri çekme butonunu görmez | Manuel |✅|
 
 ## 8. Sonuç
 

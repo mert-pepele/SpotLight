@@ -48,15 +48,15 @@ zaman `ownerId == uid` filtresi içerir.
 
 | No | Senaryo | Tür | Sonuç |
 |---|---|---|---|
-| T-SUB-01/02 | Kategori süre sınırı kontrolü | Birim testi | |
-| T-SUB-03–06 | Gönderme kuralları (taslak, süre, dönem durumu) | Birim testi | |
-| T-SUB-07–09 | Geri çekme kuralları | Birim testi | |
-| T-SUB-10 | Durum etiketi Türkçe | Widget testi | |
-| T-SUB-11 | Taslak oluşturulur, kategori değiştirilir | Manuel | |
-| T-SUB-12 | Taslak gönderilir, süreçte "Gönderildi" tarihi görünür | Manuel | |
-| T-SUB-13 | Aynı film aynı döneme ikinci kez başvuramaz | Manuel | |
-| T-SUB-14 | Gönderilmiş başvuru geri çekilir | Manuel | |
-| T-SUB-15 | Taslak silinir | Manuel | |
+| T-SUB-01/02 | Kategori süre sınırı kontrolü | Birim testi |✅|
+| T-SUB-03–06 | Gönderme kuralları (taslak, süre, dönem durumu) | Birim testi |✅|
+| T-SUB-07–09 | Geri çekme kuralları | Birim testi |✅|
+| T-SUB-10 | Durum etiketi Türkçe | Widget testi |✅|
+| T-SUB-11 | Taslak oluşturulur, kategori değiştirilir | Manuel |✅|
+| T-SUB-12 | Taslak gönderilir, süreçte "Gönderildi" tarihi görünür | Manuel |✅|
+| T-SUB-13 | Aynı film aynı döneme ikinci kez başvuramaz | Manuel |✅|
+| T-SUB-14 | Gönderilmiş başvuru geri çekilir | Manuel |✅|
+| T-SUB-15 | Taslak silinir | Manuel |✅|
 
 ## 8. Sonuç
 

@@ -45,14 +45,14 @@ verene ve `score.view_all` yetkisine açıktır. Silme kapalıdır.
 
 | No | Senaryo | Tür | Sonuç |
 |---|---|---|---|
-| T-SCORE-01 | Jüri aşamasında geçerli puan kabul edilir | Birim testi | |
-| T-SCORE-02 | Jüri aşaması dışında puan verilemez | Birim testi | |
-| T-SCORE-03 | 1–10 dışındaki puan reddedilir | Birim testi | |
-| T-SCORE-04 | Kaydırıcı etiket ve değeri gösterir | Widget testi | |
-| T-SCORE-05 | Jüri, Kurmaca'daki Son Kare'yi puanlar; listede ortalama görünür | Manuel | |
-| T-SCORE-06 | Puan güncellenir; Firestore'da tek doküman kalır | Manuel | |
-| T-SCORE-07 | Atanmadığı kategorideki film listede görünmez | Manuel | |
-| T-SCORE-08 | Direktör menüde Jüri Değerlendirme'yi görmez | Manuel | |
+| T-SCORE-01 | Jüri aşamasında geçerli puan kabul edilir | Birim testi |✅|
+| T-SCORE-02 | Jüri aşaması dışında puan verilemez | Birim testi |✅|
+| T-SCORE-03 | 1–10 dışındaki puan reddedilir | Birim testi |✅|
+| T-SCORE-04 | Kaydırıcı etiket ve değeri gösterir | Widget testi |✅|
+| T-SCORE-05 | Jüri, Kurmaca'daki Son Kare'yi puanlar; listede ortalama görünür | Manuel |✅|
+| T-SCORE-06 | Puan güncellenir; Firestore'da tek doküman kalır | Manuel |✅|
+| T-SCORE-07 | Atanmadığı kategorideki film listede görünmez | Manuel |✅|
+| T-SCORE-08 | Direktör menüde Jüri Değerlendirme'yi görmez | Manuel |✅|
 
 ## 8. Sonuç
 

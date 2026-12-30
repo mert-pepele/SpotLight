@@ -38,14 +38,14 @@ ekranını geliştir. Arayüz kurallarını `docs/05-ui-ux-guidelines.md` dosyas
 
 | No | Senaryo | Tür | Sonuç |
 |---|---|---|---|
-| T-HOME-01 | Yapımcı Filmlerim ve Başvurularım menülerini görür | Birim testi | |
-| T-HOME-02 | İzleyici yönetim menülerini görmez | Birim testi | |
-| T-HOME-03 | Admin kullanıcı ve rol yönetimini görür, puanlamayı görmez | Birim testi | |
-| T-HOME-04 | Jüri yönetimde yalnızca Jüri Değerlendirme'yi görür | Birim testi | |
-| T-HOME-05 | Admin girişinde Yönetim grubu menüde görünür | Manuel | |
-| T-HOME-06 | Profilde ad değiştirilir, Firestore'da güncellenir, ana sayfada yeni ad görünür | Manuel | |
-| T-HOME-07 | Koyu tema açılır, uygulama kapatılıp açılınca koyu tema korunur | Manuel | |
-| T-HOME-08 | Geliştirilmemiş bir menü "PDD-0xx adımında geliştirilecek" sayfasını açar | Manuel | |
+| T-HOME-01 | Yapımcı Filmlerim ve Başvurularım menülerini görür | Birim testi |✅|
+| T-HOME-02 | İzleyici yönetim menülerini görmez | Birim testi |✅|
+| T-HOME-03 | Admin kullanıcı ve rol yönetimini görür, puanlamayı görmez | Birim testi |✅|
+| T-HOME-04 | Jüri yönetimde yalnızca Jüri Değerlendirme'yi görür | Birim testi |✅|
+| T-HOME-05 | Admin girişinde Yönetim grubu menüde görünür | Manuel |✅|
+| T-HOME-06 | Profilde ad değiştirilir, Firestore'da güncellenir, ana sayfada yeni ad görünür | Manuel |✅|
+| T-HOME-07 | Koyu tema açılır, uygulama kapatılıp açılınca koyu tema korunur | Manuel |✅|
+| T-HOME-08 | Geliştirilmemiş bir menü "PDD-0xx adımında geliştirilecek" sayfasını açar | Manuel |✅|
 
 ## 6. Sonuç
 

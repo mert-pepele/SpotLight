@@ -48,14 +48,14 @@ atamayı kaldırmasını sağla. Atanan jüri üyesine uygulama içi bildirim g�
 
 | No | Senaryo | Tür | Sonuç |
 |---|---|---|---|
-| T-JURY-01 | Atama kimliği biçimi | Birim testi | |
-| T-JURY-02 | Atanmış jüri seçim listesinde çıkmaz | Birim testi | |
-| T-JURY-03 | Tamamlanmış dönemde atama değiştirilemez | Birim testi | |
-| T-JURY-04 | Direktör jüriyi Kurmaca'ya atar | Manuel | |
-| T-JURY-05 | Jüriye bildirim oluşur (Console) | Manuel | |
-| T-JURY-06 | Aynı kategoriye ikinci kez atanacak jüri kalmaz | Manuel | |
-| T-JURY-07 | Atama kaldırılır | Manuel | |
-| T-JURY-08 | Yapımcı ve jüri menüde Jüri Atama'yı görmez | Manuel | |
+| T-JURY-01 | Atama kimliği biçimi | Birim testi |✅|
+| T-JURY-02 | Atanmış jüri seçim listesinde çıkmaz | Birim testi |✅|
+| T-JURY-03 | Tamamlanmış dönemde atama değiştirilemez | Birim testi |✅ |
+| T-JURY-04 | Direktör jüriyi Kurmaca'ya atar | Manuel |✅|
+| T-JURY-05 | Jüriye bildirim oluşur (Console) | Manuel |✅|
+| T-JURY-06 | Aynı kategoriye ikinci kez atanacak jüri kalmaz | Manuel |✅|
+| T-JURY-07 | Atama kaldırılır | Manuel |✅|
+| T-JURY-08 | Yapımcı ve jüri menüde Jüri Atama'yı görmez | Manuel |✅|
 
 ## 8. Sonuç
 

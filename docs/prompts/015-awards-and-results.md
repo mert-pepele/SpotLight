@@ -49,14 +49,14 @@ kazanan seçmesini ve sonuçları yayınlayarak dönemi tamamlamasını sağla. 
 
 | No | Senaryo | Tür | Sonuç |
 |---|---|---|---|
-| T-AWD-01 | Sıralama ortalamaya göre yapılır | Birim testi | |
-| T-AWD-02–05 | Kazanan seçimi kuralları | Birim testi | |
-| T-AWD-06 | Tamamlanmış dönemde ödüller kilitlenir | Birim testi | |
-| T-AWD-07 | Direktör puan sıralamasını görür | Manuel | |
-| T-AWD-08 | Kategori ve genel ödül eklenir, kazanan seçilir | Manuel | |
-| T-AWD-09 | Sonuçlar yayınlanır; dönem "Tamamlandı" olur | Manuel | |
-| T-AWD-10 | Yapımcıya sonuç ve ödül bildirimleri oluşur (Console) | Manuel | |
-| T-AWD-11 | İzleyici dönem detayında ödülleri görür | Manuel | |
+| T-AWD-01 | Sıralama ortalamaya göre yapılır | Birim testi |✅|
+| T-AWD-02–05 | Kazanan seçimi kuralları | Birim testi |✅|
+| T-AWD-06 | Tamamlanmış dönemde ödüller kilitlenir | Birim testi |✅|
+| T-AWD-07 | Direktör puan sıralamasını görür | Manuel |✅|
+| T-AWD-08 | Kategori ve genel ödül eklenir, kazanan seçilir | Manuel |✅|
+| T-AWD-09 | Sonuçlar yayınlanır; dönem "Tamamlandı" olur | Manuel |✅|
+| T-AWD-10 | Yapımcıya sonuç ve ödül bildirimleri oluşur (Console) | Manuel |✅|
+| T-AWD-11 | İzleyici dönem detayında ödülleri görür | Manuel |✅|
 
 ## 8. Sonuç
 
