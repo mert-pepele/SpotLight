@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../core/constants/permissions.dart';
 import '../award/award_management_screen.dart';
 import '../common/coming_soon_screen.dart';
+import '../discover/discover_screen.dart';
+import '../discover/favorites_screen.dart';
 import '../festival/edition_list_screen.dart';
 import '../film/film_list_screen.dart';
 import '../jury/jury_assignment_screen.dart';
@@ -65,17 +67,19 @@ final List<AppMenuItem> appMenuItems = [
     plannedIn: 'PDD-016',
     builder: (_) => const ProgramScreen(),
   ),
-  const AppMenuItem(
+  AppMenuItem(
     title: 'Keşfet',
     icon: Icons.explore_outlined,
     group: MenuGroup.general,
     plannedIn: 'PDD-017',
+    builder: (_) => const DiscoverScreen(),
   ),
-  const AppMenuItem(
+  AppMenuItem(
     title: 'Favorilerim',
     icon: Icons.favorite_outline,
     group: MenuGroup.general,
     plannedIn: 'PDD-017',
+    builder: (_) => const FavoritesScreen(),
   ),
   AppMenuItem(
     title: 'Filmlerim',

@@ -50,7 +50,7 @@ Bu işlemler ilgili rollerin sorumluluğundadır (görev ayrılığı).
 | categories | Aktif kullanıcı | `edition.manage` | `edition.manage` | `edition.manage` |
 | films | Herkese açık olan; sahibi; `submission.review`, `score.submit`, `schedule.manage` | `film.own`, sahibi, `isPublic = false` | Sahibi (`isPublic` hariç); `screening.decide` (yalnızca `isPublic`) | Sahibi |
 | crew_members | Aktif kullanıcı | Filmin sahibi | Filmin sahibi | Filmin sahibi |
-| submissions | Sahibi; `submission.review`; jüri (yalnızca seçki) | Sahibi, taslak, dönem açık (BR-03, BR-04) | Sahibi: taslak düzenleme/gönderme, geri çekme. `screening.decide`: karar (BR-07) | Sahibi, yalnızca taslak (BR-05) |
+| submissions | Sahibi; `submission.review`; seçkideki başvurular tüm aktif kullanıcılar (PDD-017) | Sahibi, taslak, dönem açık (BR-03, BR-04) | Sahibi: taslak düzenleme/gönderme, geri çekme. `screening.decide`: karar (BR-07) | Sahibi, yalnızca taslak (BR-05) |
 | screening_reviews | `submission.review`; başvuru sahibi | `screening.decide` (reddetmede not zorunlu) | Yok | Yok |
 | jury_assignments | `jury.assign`; atanan jüri | `jury.assign`, yalnızca jüri rolü | Yok | `jury.assign` |
 | scores | `score.view_all`; puanı veren jüri (BR-10) | `score.submit`, atanmış, seçki, `judging`, puanlar 1–10 (BR-08, BR-09) | Aynı koşullar, yalnızca kendi puanı | Yok |
@@ -66,11 +66,22 @@ Bu işlemler ilgili rollerin sorumluluğundadır (görev ayrılığı).
 - **Pasif kullanıcı (BR-02):** Kurallardaki tüm yetki fonksiyonları `isActive()` kontrolünü içerir.
   Kullanıcı yalnızca kendi `users` dokümanını okuyabilir; uygulama bu sayede uyarı gösterir.
 - **Sorgu uyumu:** Firestore, liste sorgularında kuralın tüm sonuçlar için geçerli olmasını ister.
-  Bu yüzden yönetici olmayan kullanıcılar dönemleri `status != draft` filtresiyle sorgular.
+  Bu yüzden yönetici olmayan kullanıcılar dönemleri `status != draft` filtresiyle, kişisel
+  verileri (filmler, başvurular, favoriler, bildirimler) her zaman `ownerId/userId == uid`
+  filtresiyle sorgular.
 - **Ödüller:** Ödül kayıtları aktif kullanıcılara okunurdur; kazananlar arayüzde yalnızca dönem
   `completed` olduğunda gösterilir (FR-AWD-03). Ödül bilgisi gizli veri sayılmamıştır.
 - **Jüri ve kategori:** Jüri seçki başvurularını okuyabilir; puan verme ise yalnızca atandığı
   kategoride kurallarla zorunlu tutulur (`jury_assignments` varlık kontrolü).
+- **Seçki listesi (PDD-017):** `shortlisted` durumundaki başvurular tüm aktif kullanıcılara
+  okunurdur; Keşfet ekranı dönem ve kategori filtrelerini bu veriden üretir. Taslak, gönderilmiş,
+  geri çekilmiş ve reddedilmiş başvurular yalnızca sahibine ve `submission.review` yetkisine açıktır.
+- **Film bağlantısı:** Firestore alan bazında okuma kısıtı desteklemez; seçkideki filmlerin
+  `videoUrl` alanı teknik olarak aktif kullanıcılara okunurdur. Arayüz bu alanı yalnızca
+  sahibine, ön elemeye ve jüriye gösterir (bkz. `prompts/010-films-and-crew.md`).
+- **Sorgu çalıştıramayan kurallar:** Gösterim çakışması (BR-12) ve silme öncesi bütünlük
+  kontrolleri (DI-06 – DI-08) servis katmanında yapılır; Security Rules bu işlemleri yalnızca
+  yetkili rollere açarak sınırlar.
 
 ## 5. İlk kurulum
 
@@ -78,13 +89,15 @@ Bu işlemler ilgili rollerin sorumluluğundadır (görev ayrılığı).
 2. Firebase Console'da bu kullanıcının `users.role` alanı `admin` yapılır.
 3. Admin ile giriş yapılır ve "Rolleri ve yetkileri yükle" butonuna basılır.
    `SeedService`, `lib/core/constants/seed_data.dart` içindeki 6 rolü ve 17 yetkiyi yükler.
+4. Diğer roller (Direktör, Ön Eleme, Jüri) Kullanıcı Yönetimi ekranından (S26) atanır.
 
 ## 6. Test senaryoları
 
 | No | Senaryo | Yöntem | Beklenen | Sonuç |
 |---|---|---|---|---|
-| T-AUTHZ-01 | Admin rolleri ve yetkileri yükler | Uygulama | 6 rol, 17 yetki oluşur | |
+| T-AUTHZ-01 | Admin rolleri ve yetkileri yükler | Uygulama | 6 rol, 17 yetki oluşur | ✅ |
 | T-AUTHZ-02 | Bir kullanıcı başka kullanıcının `users` dokümanını okur | Rules Playground | Reddedilir | |
 | T-AUTHZ-03 | Kayıtta `role: admin` ile `users` dokümanı oluşturulur | Rules Playground | Reddedilir | |
 | T-AUTHZ-04 | Giriş yapmamış kullanıcı `roles` okur | Rules Playground | İzin verilir | |
-| T-AUTHZ-05 | Rol bazlı ekran ve işlem testleri | Modül adımlarında | — | PDD-008 – PDD-019 |
+| T-AUTHZ-05 | İzleyici reddedilmiş bir başvuruyu okur | Rules Playground | Reddedilir | |
+| T-AUTHZ-06 | Rol bazlı ekran ve işlem testleri | Modül adımlarında | — | PDD-008 – PDD-019 |

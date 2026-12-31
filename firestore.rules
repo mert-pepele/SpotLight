@@ -155,7 +155,7 @@ service cloud.firestore {
       allow read: if isActive() && (
         resource.data.ownerId == uid()
         || can('submission.review')
-        || (can('score.submit') && resource.data.status == 'shortlisted'));
+        || resource.data.status == 'shortlisted');
 
       // Taslak oluşturma. BR-04: kimlik filmId_editionId. BR-03: dönem açık olmalı.
       allow create: if can('submission.own')

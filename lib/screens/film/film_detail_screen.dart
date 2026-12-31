@@ -14,6 +14,7 @@ import '../../widgets/status_chip.dart';
 import '../submission/submission_create_sheet.dart';
 import '../submission/submission_detail_screen.dart';
 import 'film_form_screen.dart';
+import '../discover/favorite_button.dart';
 
 /// S13 — Film detayı (FR-FILM-02, FR-FILM-04, FR-SUB-01).
 class FilmDetailScreen extends StatefulWidget {
@@ -162,6 +163,7 @@ class _FilmDetailScreenState extends State<FilmDetailScreen> {
       appBar: AppBar(
         title: Text(_film?.title ?? 'Film'),
         actions: [
+          if (_film?.isPublic ?? false) FavoriteButton(film: _film!),
           if (_isOwner) ...[
             IconButton(
               tooltip: 'Düzenle',

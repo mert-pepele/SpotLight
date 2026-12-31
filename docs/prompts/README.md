@@ -21,3 +21,4 @@ Arşivlenen promptların içeriği değiştirilmez; revizyonlar ayrı dosyada tu
 | PDD-014 | Jüri Puanlama | JURY | Tamamlandı | [014-jury-scoring.md](014-jury-scoring.md) |
 | PDD-015 | Ödül Yönetimi ve Sonuçlar | AWD | Tamamlandı | [015-awards-and-results.md](015-awards-and-results.md) |
 | PDD-016 | Mekanlar ve Gösterim Programı | PROG | Tamamlandı | [016-venues-and-program.md](016-venues-and-program.md) |
+| PDD-017 | Keşfet ve Favoriler | DISC | Tamamlandı | [017-discover-and-favorites.md](017-discover-and-favorites.md) |
