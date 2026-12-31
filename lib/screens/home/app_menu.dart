@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/permissions.dart';
+import '../admin/user_management_screen.dart';
 import '../award/award_management_screen.dart';
 import '../common/coming_soon_screen.dart';
 import '../discover/discover_screen.dart';
@@ -9,6 +10,7 @@ import '../festival/edition_list_screen.dart';
 import '../film/film_list_screen.dart';
 import '../jury/jury_assignment_screen.dart';
 import '../jury/jury_evaluation_screen.dart';
+import '../notification/notifications_screen.dart';
 import '../profile/profile_screen.dart';
 import '../profile/settings_screen.dart';
 import '../program/program_screen.dart';
@@ -144,12 +146,13 @@ final List<AppMenuItem> appMenuItems = [
     plannedIn: 'PDD-019',
     permission: AppPermissions.statsView,
   ),
-  const AppMenuItem(
+  AppMenuItem(
     title: 'Kullanıcı Yönetimi',
     icon: Icons.manage_accounts_outlined,
     group: MenuGroup.management,
     plannedIn: 'PDD-018',
     permission: AppPermissions.userManage,
+    builder: (_) => const UserManagementScreen(),
   ),
   const AppMenuItem(
     title: 'Rol ve Yetki Yönetimi',
@@ -158,11 +161,12 @@ final List<AppMenuItem> appMenuItems = [
     plannedIn: 'PDD-019',
     permission: AppPermissions.roleManage,
   ),
-  const AppMenuItem(
+  AppMenuItem(
     title: 'Bildirimler',
     icon: Icons.notifications_outlined,
     group: MenuGroup.account,
     plannedIn: 'PDD-018',
+    builder: (_) => const NotificationsScreen(),
   ),
   AppMenuItem(
     title: 'Profil',

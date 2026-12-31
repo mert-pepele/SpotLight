@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/roles.dart';
 import '../../services/auth_service.dart';
+import '../../services/notification_service.dart';
 import '../../services/seed_service.dart';
 import '../../services/session_service.dart';
 import '../../widgets/state_views.dart';
 import '../auth/login_screen.dart';
 import 'app_menu.dart';
 
-/// S04 — Ana sayfa: role göre menü ve hızlı erişim kartları.
+/// S04 — Ana sayfa: role göre menü, hızlı erişim kartları ve bildirim rozeti.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -18,13 +19,37 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final SessionService _session = SessionService.instance;
+  late final NotificationService _notificationService = NotificationService();
   bool _isSeeding = false;
+  int _unreadCount = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadUnreadCount();
+  }
+
+  Future<void> _loadUnreadCount() async {
+    final uid = _session.user?.id;
+    if (uid == null) return;
+    try {
+      final count = await _notificationService.getUnreadCount(uid);
+      if (!mounted) return;
+      setState(() {
+        _unreadCount = count;
+      });
+    } on Exception {
+      // Rozet yalnızca bilgi amaçlıdır; hata ana sayfayı engellemez.
+    }
+  }
 
   Future<void> _open(AppMenuItem item) async {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(builder: item.buildScreen),
     );
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    _loadUnreadCount();
   }
 
   void _openFromDrawer(AppMenuItem item) {
@@ -80,6 +105,8 @@ class _HomeScreenState extends State<HomeScreen> {
         items.where((item) => item.group != MenuGroup.account).toList();
     final needsSeed =
         _session.hasRole(AppRoles.admin) && _session.role == null;
+    final showBadge =
+        _unreadCount > 0 && (_session.user?.notificationsEnabled ?? true);
 
     return Scaffold(
       appBar: AppBar(
@@ -88,39 +115,46 @@ class _HomeScreenState extends State<HomeScreen> {
           IconButton(
             tooltip: 'Bildirimler',
             onPressed: () => _open(menuItemByTitle('Bildirimler')),
-            icon: const Icon(Icons.notifications_outlined),
+            icon: Badge(
+              isLabelVisible: showBadge,
+              label: Text('$_unreadCount'),
+              child: const Icon(Icons.notifications_outlined),
+            ),
           ),
         ],
       ),
       drawer: _buildDrawer(items),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          _buildWelcomeCard(theme),
-          if (needsSeed) ...[
-            const SizedBox(height: 12),
-            _buildSeedCard(theme),
+      body: RefreshIndicator(
+        onRefresh: _loadUnreadCount,
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            _buildWelcomeCard(theme),
+            if (needsSeed) ...[
+              const SizedBox(height: 12),
+              _buildSeedCard(theme),
+            ],
+            const SizedBox(height: 24),
+            Text('Hızlı erişim', style: theme.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            if (shortcuts.isEmpty)
+              const EmptyView(
+                icon: Icons.apps_outlined,
+                message: 'Rolüne tanımlı bir ekran bulunmuyor.',
+              )
+            else
+              GridView.extent(
+                maxCrossAxisExtent: 220,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                childAspectRatio: 1.4,
+                children:
+                    shortcuts.map((item) => _buildShortcut(item, theme)).toList(),
+              ),
           ],
-          const SizedBox(height: 24),
-          Text('Hızlı erişim', style: theme.textTheme.titleMedium),
-          const SizedBox(height: 8),
-          if (shortcuts.isEmpty)
-            const EmptyView(
-              icon: Icons.apps_outlined,
-              message: 'Rolüne tanımlı bir ekran bulunmuyor.',
-            )
-          else
-            GridView.extent(
-              maxCrossAxisExtent: 220,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-              childAspectRatio: 1.4,
-              children:
-                  shortcuts.map((item) => _buildShortcut(item, theme)).toList(),
-            ),
-        ],
+        ),
       ),
     );
   }

@@ -25,7 +25,7 @@ yeniden tarihlendirildi. 03.01 tampon gün olarak bırakıldı.
 | 30.12 | 14 | PDD-015 | Ödül yönetimi ve sonuçlar | S21 | ✅ |
 | 30.12 | 15 | PDD-016 | Mekanlar ve gösterim programı | S22–S23 | ✅ |
 | 31.12 | 16 | PDD-017 | Keşfet ve favoriler | S24–S25 | ✅ |
-| 01.01 | 17 | PDD-018 | Bildirimler ve kullanıcı yönetimi | S07, S26 | ⏳ |
+| 01.01 | 17 | PDD-018 | Bildirimler ve kullanıcı yönetimi | S07, S26 | ✅ |
 | 01.01 | 18 | PDD-019 | Rol/yetki yönetimi ve istatistikler | S27–S28 | ⏳ |
 | 02.01 | 19 | PDD-020 | Testler ve yetki senaryoları | — | ⏳ |
 | 02.01 | 20 | PDD-021 | Son kontrol, izlenebilirlik, demo hesapları | — | ⏳ |
