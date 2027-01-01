@@ -23,3 +23,4 @@ Arşivlenen promptların içeriği değiştirilmez; revizyonlar ayrı dosyada tu
 | PDD-016 | Mekanlar ve Gösterim Programı | PROG | Tamamlandı | [016-venues-and-program.md](016-venues-and-program.md) |
 | PDD-017 | Keşfet ve Favoriler | DISC | Tamamlandı | [017-discover-and-favorites.md](017-discover-and-favorites.md) |
 | PDD-018 | Bildirimler ve Kullanıcı Yönetimi | NOTIF, USER | Tamamlandı | [018-notifications-and-users.md](018-notifications-and-users.md) |
+| PDD-019 | Rol ve Yetki Yönetimi, İstatistikler | ROLE, STAT | Tamamlandı | [019-roles-and-statistics.md](019-roles-and-statistics.md) |

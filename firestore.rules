@@ -152,10 +152,11 @@ service cloud.firestore {
     // ---------- Başvuru ve ön eleme ----------
 
     match /submissions/{submissionId} {
-      allow read: if isActive() && (
-        resource.data.ownerId == uid()
-        || can('submission.review')
-        || resource.data.status == 'shortlisted');
+        allow read: if isActive() && (
+          resource.data.ownerId == uid()
+          || can('submission.review')
+          || can('stats.view')
+          || resource.data.status == 'shortlisted');
 
       // Taslak oluşturma. BR-04: kimlik filmId_editionId. BR-03: dönem açık olmalı.
       allow create: if can('submission.own')
@@ -219,7 +220,7 @@ service cloud.firestore {
 
     match /jury_assignments/{assignmentId} {
       allow read: if isActive()
-        && (can('jury.assign') || resource.data.juryId == uid());
+        && (can('jury.assign') || can('stats.view') || resource.data.juryId == uid());
 
       // DI-04 ve yalnızca jüri rolündeki kullanıcılar atanabilir.
       allow create: if can('jury.assign')
@@ -234,7 +235,7 @@ service cloud.firestore {
     // BR-08, BR-09, BR-10, DI-03, DI-10
     match /scores/{scoreId} {
       allow read: if isActive()
-        && (can('score.view_all') || resource.data.juryId == uid());
+        && (can('score.view_all') || can('stats.view') || resource.data.juryId == uid());
 
       allow create, update: if can('score.submit')
         && request.resource.data.juryId == uid()

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/permissions.dart';
+import '../admin/role_management_screen.dart';
 import '../admin/user_management_screen.dart';
 import '../award/award_management_screen.dart';
 import '../common/coming_soon_screen.dart';
@@ -16,6 +17,7 @@ import '../profile/settings_screen.dart';
 import '../program/program_screen.dart';
 import '../program/venue_management_screen.dart';
 import '../screening/screening_queue_screen.dart';
+import '../stats/statistics_screen.dart';
 import '../submission/submission_list_screen.dart';
 
 enum MenuGroup {
@@ -139,12 +141,13 @@ final List<AppMenuItem> appMenuItems = [
     permission: AppPermissions.venueManage,
     builder: (_) => const VenueManagementScreen(),
   ),
-  const AppMenuItem(
+  AppMenuItem(
     title: 'İstatistikler',
     icon: Icons.bar_chart_outlined,
     group: MenuGroup.management,
     plannedIn: 'PDD-019',
     permission: AppPermissions.statsView,
+    builder: (_) => const StatisticsScreen(),
   ),
   AppMenuItem(
     title: 'Kullanıcı Yönetimi',
@@ -154,12 +157,13 @@ final List<AppMenuItem> appMenuItems = [
     permission: AppPermissions.userManage,
     builder: (_) => const UserManagementScreen(),
   ),
-  const AppMenuItem(
+  AppMenuItem(
     title: 'Rol ve Yetki Yönetimi',
     icon: Icons.admin_panel_settings_outlined,
     group: MenuGroup.management,
     plannedIn: 'PDD-019',
     permission: AppPermissions.roleManage,
+    builder: (_) => const RoleManagementScreen(),
   ),
   AppMenuItem(
     title: 'Bildirimler',

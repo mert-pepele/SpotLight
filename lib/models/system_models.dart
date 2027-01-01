@@ -89,6 +89,8 @@ class AuditLog {
   static const actionScreeningDecided = 'screening_decided';
   static const actionEditionStatusChanged = 'edition_status_changed';
   static const actionAwardDecided = 'award_decided';
+  static const actionRolePermissionsChanged = 'role_permissions_changed';
+  static const actionRolesReset = 'roles_reset';
 
   Map<String, dynamic> toMap() {
     return {

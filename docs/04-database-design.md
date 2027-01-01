@@ -239,7 +239,7 @@ Toplam: **18 koleksiyon** (ders gereksinimi: en az 15).
 |---|---|---|
 | actorId* | string | İşlemi yapan `users` kimliği |
 | actorName* | string | Kopya |
-| action* | string | `role_changed`, `user_deactivated`, `screening_decided`, `edition_status_changed`, `award_decided` |
+| action* | string | `role_changed`, `user_deactivated`, `screening_decided`, `edition_status_changed`, `award_decided`, `role_permissions_changed`, `roles_reset` |
 | targetCollection* | string | Etkilenen koleksiyon |
 | targetId* | string | Etkilenen doküman |
 | details* | string | Kısa açıklama |

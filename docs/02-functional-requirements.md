@@ -127,7 +127,7 @@ submitted → withdrawn
 - **FR-NOTIF-01** Kullanıcı bildirimlerini listeler, okundu olarak işaretler ve siler.
 - **FR-NOTIF-02** Şu olaylarda bildirim oluşturulur: başvuru seçkiye kaldı/reddedildi, jüri ataması yapıldı, rol değişti, sonuçlar yayınlandı.
 - **FR-STAT-01** Admin ve Direktör istatistik ekranında dönem bazında başvuru sayılarını (durum ve kategoriye göre), jüri puanlama ilerlemesini ve role göre kullanıcı sayılarını görür.
-- **FR-STAT-02** Rol değişikliği, kullanıcı pasifleştirme, ön eleme kararı, dönem durum değişikliği ve ödül kararı denetim kaydına yazılır.
+- **FR-STAT-02** Rol değişikliği, kullanıcı pasifleştirme, rol yetkisi değişikliği, ön eleme kararı, dönem durum değişikliği ve ödül kararı denetim kaydına yazılır.
 
 ## 11. İş kuralları
 

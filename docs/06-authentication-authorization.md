@@ -14,6 +14,9 @@
 
 ## 2. Rol – yetki matrisi
 
+Aşağıdaki tablo varsayılan matristir (`lib/core/constants/seed_data.dart`). Admin bu matrisi
+S27 ekranından değiştirebilir ve "Varsayılanlara dön" ile geri yükleyebilir.
+
 | Yetki | Admin | Direktör | Ön Eleme | Jüri | Yapımcı | İzleyici |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
 | `user.manage` | ✅ | | | | | |
@@ -50,10 +53,10 @@ Bu işlemler ilgili rollerin sorumluluğundadır (görev ayrılığı).
 | categories | Aktif kullanıcı | `edition.manage` | `edition.manage` | `edition.manage` |
 | films | Herkese açık olan; sahibi; `submission.review`, `score.submit`, `schedule.manage` | `film.own`, sahibi, `isPublic = false` | Sahibi (`isPublic` hariç); `screening.decide` (yalnızca `isPublic`) | Sahibi |
 | crew_members | Aktif kullanıcı | Filmin sahibi | Filmin sahibi | Filmin sahibi |
-| submissions | Sahibi; `submission.review`; seçkideki başvurular tüm aktif kullanıcılar (PDD-017) | Sahibi, taslak, dönem açık (BR-03, BR-04) | Sahibi: taslak düzenleme/gönderme, geri çekme. `screening.decide`: karar (BR-07) | Sahibi, yalnızca taslak (BR-05) |
+| submissions | Sahibi; `submission.review`, `stats.view`; seçkideki başvurular tüm aktif kullanıcılar (PDD-017) | Sahibi, taslak, dönem açık (BR-03, BR-04) | Sahibi: taslak düzenleme/gönderme, geri çekme. `screening.decide`: karar (BR-07) | Sahibi, yalnızca taslak (BR-05) |
 | screening_reviews | `submission.review`; başvuru sahibi | `screening.decide` (reddetmede not zorunlu) | Yok | Yok |
-| jury_assignments | `jury.assign`; atanan jüri | `jury.assign`, yalnızca jüri rolü | Yok | `jury.assign` |
-| scores | `score.view_all`; puanı veren jüri (BR-10) | `score.submit`, atanmış, seçki, `judging`, puanlar 1–10 (BR-08, BR-09) | Aynı koşullar, yalnızca kendi puanı | Yok |
+| jury_assignments | `jury.assign`, `stats.view`; atanan jüri | `jury.assign`, yalnızca jüri rolü | Yok | `jury.assign` |
+| scores | `score.view_all`, `stats.view`; puanı veren jüri (BR-10) | `score.submit`, atanmış, seçki, `judging`, puanlar 1–10 (BR-08, BR-09) | Aynı koşullar, yalnızca kendi puanı | Yok |
 | awards | Aktif kullanıcı | `award.manage` | `award.manage` | `award.manage` |
 | venues | Aktif kullanıcı | `venue.manage` | `venue.manage` | `venue.manage` |
 | screenings | Aktif kullanıcı | `schedule.manage` | `schedule.manage` | `schedule.manage` |
@@ -75,13 +78,23 @@ Bu işlemler ilgili rollerin sorumluluğundadır (görev ayrılığı).
   kategoride kurallarla zorunlu tutulur (`jury_assignments` varlık kontrolü).
 - **Seçki listesi (PDD-017):** `shortlisted` durumundaki başvurular tüm aktif kullanıcılara
   okunurdur; Keşfet ekranı dönem ve kategori filtrelerini bu veriden üretir. Taslak, gönderilmiş,
-  geri çekilmiş ve reddedilmiş başvurular yalnızca sahibine ve `submission.review` yetkisine açıktır.
+  geri çekilmiş ve reddedilmiş başvurular yalnızca sahibine, `submission.review` ve `stats.view`
+  yetkilerine açıktır.
 - **Film bağlantısı:** Firestore alan bazında okuma kısıtı desteklemez; seçkideki filmlerin
   `videoUrl` alanı teknik olarak aktif kullanıcılara okunurdur. Arayüz bu alanı yalnızca
   sahibine, ön elemeye ve jüriye gösterir (bkz. `prompts/010-films-and-crew.md`).
 - **Sorgu çalıştıramayan kurallar:** Gösterim çakışması (BR-12) ve silme öncesi bütünlük
   kontrolleri (DI-06 – DI-08) servis katmanında yapılır; Security Rules bu işlemleri yalnızca
   yetkili rollere açarak sınırlar.
+- **Rol ve yetki yönetimi (PDD-019):** S27'deki değişiklik `roles/{rol}.permissions` dizisini
+  günceller. Security Rules her istekte bu diziyi okuduğu için sunucu tarafı hemen etkilenir;
+  arayüz menüsü kullanıcının bir sonraki girişinde güncellenir. Admin rolünden `user.manage` ve
+  `role.manage` kaldırılamaz; kullanıcı ve rol yazma kuralları ayrıca `isAdmin()` ile korunur.
+  Değişiklikler `role_permissions_changed`, varsayılana dönüş `roles_reset` olarak denetim kaydına yazılır.
+- **İstatistikler (PDD-019):** `stats.view` yetkisi istatistik için gereken okumaları
+  (başvurular, jüri atamaları, puanlar, kullanıcılar) kendi başına açar; Admin bu yetkiyi başka
+  bir role verdiğinde ekran backend'de de çalışır. Bu yetki tüm puanları gösterdiği için
+  varsayılan olarak yalnızca Admin ve Direktör'dedir (BR-10).
 
 ## 5. İlk kurulum
 
@@ -90,6 +103,8 @@ Bu işlemler ilgili rollerin sorumluluğundadır (görev ayrılığı).
 3. Admin ile giriş yapılır ve "Rolleri ve yetkileri yükle" butonuna basılır.
    `SeedService`, `lib/core/constants/seed_data.dart` içindeki 6 rolü ve 17 yetkiyi yükler.
 4. Diğer roller (Direktör, Ön Eleme, Jüri) Kullanıcı Yönetimi ekranından (S26) atanır.
+5. Yetki matrisi sonradan bozulursa Rol ve Yetki Yönetimi ekranındaki (S27)
+   "Varsayılanlara dön" butonu aynı seed verisini yeniden yükler.
 
 ## 6. Test senaryoları
 
@@ -101,3 +116,4 @@ Bu işlemler ilgili rollerin sorumluluğundadır (görev ayrılığı).
 | T-AUTHZ-04 | Giriş yapmamış kullanıcı `roles` okur | Rules Playground | İzin verilir | |
 | T-AUTHZ-05 | İzleyici reddedilmiş bir başvuruyu okur | Rules Playground | Reddedilir | |
 | T-AUTHZ-06 | Rol bazlı ekran ve işlem testleri | Modül adımlarında | — | PDD-008 – PDD-019 |
+| T-AUTHZ-07 | Oturum açıkken rolden yetki kaldırılır, aynı işlem tekrar denenir | Uygulama + Console | Sunucu reddeder (PERMISSION_DENIED) | |
