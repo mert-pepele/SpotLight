@@ -34,6 +34,7 @@ Flutter · Dart · Firebase Authentication · Cloud Firestore · Firestore Secur
 - [Veritabanı tasarımı](docs/04-database-design.md)
 - [Kimlik doğrulama ve yetkilendirme](docs/06-authentication-authorization.md)
 - [Arayüz ve kullanıcı deneyimi rehberi](docs/05-ui-ux-guidelines.md)
+- [Test raporu](docs/07-test-report.md)
 
 ## Çalıştırma
 
