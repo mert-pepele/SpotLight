@@ -45,7 +45,7 @@ ekranını geliştir. Arayüz kurallarını `docs/05-ui-ux-guidelines.md` dosyas
 | T-HOME-05 | Admin girişinde Yönetim grubu menüde görünür | Manuel |✅|
 | T-HOME-06 | Profilde ad değiştirilir, Firestore'da güncellenir, ana sayfada yeni ad görünür | Manuel |✅|
 | T-HOME-07 | Koyu tema açılır, uygulama kapatılıp açılınca koyu tema korunur | Manuel |✅|
-| T-HOME-08 | Geliştirilmemiş bir menü "PDD-0xx adımında geliştirilecek" sayfasını açar | Manuel |✅|
+| T-HOME-08 | Geliştirilmemiş bir menü "PDD-0xx adımında geliştirilecek" sayfasını açar | Manuel | Uygulanamaz: PDD-019 ile tüm menü ekranları tamamlandı (T-RBAC-07) |
 
 ## 6. Sonuç
 

@@ -45,7 +45,7 @@ Sonuç: `flutter test` → **98 test geçti**.
 | Modül | Prompt | Senaryo | Geçti | Bekliyor |
 |---|---|:-:|:-:|:-:|
 | AUTH — Kayıt, giriş, oturum | PDD-006 | 5 | 5 | 0 |
-| HOME — Ana sayfa, profil, ayarlar | PDD-008 | 4 | 4 | 0 |
+| HOME — Ana sayfa, profil, ayarlar | PDD-008 | 4 | 3 | 0 ¹ |
 | FEST — Festival, dönem, kategori | PDD-009 | 5 | 5 | 0 |
 | FILM — Filmler ve ekip | PDD-010 | 5 | 5 | 0 |
 | SUB — Başvurular | PDD-011 | 5 | 5 | 0 |
@@ -56,10 +56,12 @@ Sonuç: `flutter test` → **98 test geçti**.
 | PROG — Mekanlar ve program | PDD-016 | 6 | 6 | 0 |
 | DISC — Keşfet ve favoriler | PDD-017 | 4 | 4 | 0 |
 | USER, NOTIF — Kullanıcılar, bildirimler | PDD-018 | 6 | 6 | 0 |
-| ROLE, STAT — Roller, istatistikler | PDD-019 | 6 | 0 | 6 |
-| **Toplam** | | **67** | **61** | **6** |
+| ROLE, STAT — Roller, istatistikler | PDD-019 | 6 | 6 | 0 |
+| **Toplam** | | **67** | **66** | **0** |
 
-Test verisi: "SpotLight 2027" dönemi taslaktan tamamlandıya kadar tüm durumlardan geçirilmiştir.
+¹ T-HOME-08 uygulanamaz: PDD-019 ile menüdeki tüm ekranlar tamamlandığı için "geliştirilecek" sayfası artık hiçbir menüden açılmaz (T-RBAC-07 bunu otomatik doğrular).
+
+Manuel testler 02.01.2027'de, 6 rolün her biri için bir test hesabıyla uçtan uca bir festival senaryosu olarak çalıştırılmıştır. "SpotLight 2027" dönemi taslaktan tamamlandıya kadar tüm durumlardan geçirilmiştir.
 Seçkiye kalan ve ödül alan, reddedilen (notlu) ve geri çekilen birer başvuru; iki salon ve
 gösterim programı oluşturulmuştur.
 
@@ -75,17 +77,17 @@ gerçek veritabanındaki `users` ve `roles` dokümanlarını okur.
 
 | No | Senaryo | İstek | Kullanıcı | Beklenen | Kural | Sonuç |
 |---|---|---|---|---|---|---|
-| T-AUTHZ-02 | Başka kullanıcının profilini okuma | get `/users/{adminUid}` | İzleyici | Reddedilir | users read | |
-| T-AUTHZ-03 | Kayıtta kendine admin rolü verme (BR-01) | create `/users/test-uid` + `role: "admin"` | test-uid | Reddedilir | users create | |
-| T-AUTHZ-04 | Giriş yapmadan rolleri okuma | get `/roles/viewer` | Giriş yok | İzin verilir | roles read | |
-| T-AUTHZ-05 | Reddedilmiş başvuruyu okuma | get `/submissions/{Kırık Ayna başvurusu}` | İzleyici | Reddedilir | submissions read | |
-| T-AUTHZ-07 | Oturum açıkken yetkisi kaldırılan direktörün mekan kaydetmesi | Uygulamadan mekan ekleme | Direktör | Reddedilir | venues write, `can()` | |
-| T-AUTHZ-08 | Jüri puanını yetkisiz okuma (BR-10) | get `/scores/{herhangi bir puan}` | Yapımcı | Reddedilir | scores read | |
-| T-AUTHZ-09 | Başkasının filmini değiştirme (BR-06) | update `/films/{Son Kare}` + `title` | İzleyici | Reddedilir | films update | |
-| T-AUTHZ-10a | Yetkisiz mekan oluşturma | create `/venues/test` | İzleyici | Reddedilir | venues write | |
-| T-AUTHZ-10b | Yetkili mekan oluşturma | create `/venues/test` | Direktör | İzin verilir | venues write | |
-| T-AUTHZ-11 | Admin'in kendi rolünü değiştirmesi (BR-13) | update `/users/{adminUid}` + `role: "viewer"` | Admin | Reddedilir | users update | |
-| T-AUTHZ-12 | Denetim kaydını silme | delete `/audit_logs/{herhangi bir kayıt}` | Admin | Reddedilir | audit_logs delete | |
+| T-AUTHZ-02 | Başka kullanıcının profilini okuma | get `/users/{adminUid}` | İzleyici | Reddedilir | users read | ✅ |
+| T-AUTHZ-03 | Kayıtta kendine admin rolü verme (BR-01) | create `/users/test-uid` + `role: "admin"` | test-uid | Reddedilir | users create | ✅ |
+| T-AUTHZ-04 | Giriş yapmadan rolleri okuma | get `/roles/viewer` | Giriş yok | İzin verilir | roles read | ✅ |
+| T-AUTHZ-05 | Reddedilmiş başvuruyu okuma | get `/submissions/{Kırık Ayna başvurusu}` | İzleyici | Reddedilir | submissions read | ✅ |
+| T-AUTHZ-07 | Oturum açıkken yetkisi kaldırılan direktörün mekan kaydetmesi | Uygulamadan mekan ekleme | Direktör | Reddedilir | venues write, `can()` | ✅ |
+| T-AUTHZ-08 | Jüri puanını yetkisiz okuma (BR-10) | get `/scores/{herhangi bir puan}` | Yapımcı | Reddedilir | scores read | ✅ |
+| T-AUTHZ-09 | Başkasının filmini değiştirme (BR-06) | update `/films/{Son Kare}` + `title` | İzleyici | Reddedilir | films update | ✅ |
+| T-AUTHZ-10a | Yetkisiz mekan oluşturma | create `/venues/test` | İzleyici | Reddedilir | venues write | ✅ |
+| T-AUTHZ-10b | Yetkili mekan oluşturma | create `/venues/test` | Direktör | İzin verilir | venues write | ✅ |
+| T-AUTHZ-11 | Admin'in kendi rolünü değiştirmesi (BR-13) | update `/users/{adminUid}` + `role: "viewer"` | Admin | Reddedilir | users update | ✅ |
+| T-AUTHZ-12 | Denetim kaydını silme | delete `/audit_logs/{herhangi bir kayıt}` | Admin | Reddedilir | audit_logs delete | ✅ |
 
 T-AUTHZ-01 (rollerin ve yetkilerin yüklenmesi) PDD-007'de ✅. T-AUTHZ-07, PDD-019'daki T-ROLE-07 ile aynı senaryodur.
 
@@ -127,6 +129,8 @@ Veri bütünlüğü kuralları (DI-01 – DI-11) ve karşılık gelen testler: `
 - Firestore alan bazında okuma kısıtı desteklemediği için seçkideki filmlerin `videoUrl` alanı
   teknik olarak aktif kullanıcılara okunurdur; arayüz bu alanı yalnızca yetkili rollere gösterir (docs/06 §4).
 - Yalnızca Android'de test edilmiştir.
+- NFR-05 (en fazla 20 kayıtlık sayfalı yükleme) yalnızca denetim kayıtlarında uygulanmıştır; diğer
+  listeler festival ölçeğinde küçük olduğundan tek sorguyla yüklenir.
 
 ## 8. Testleri çalıştırma
 

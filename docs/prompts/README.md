@@ -25,3 +25,4 @@ Arşivlenen promptların içeriği değiştirilmez; revizyonlar ayrı dosyada tu
 | PDD-018 | Bildirimler ve Kullanıcı Yönetimi | NOTIF, USER | Tamamlandı | [018-notifications-and-users.md](018-notifications-and-users.md) |
 | PDD-019 | Rol ve Yetki Yönetimi, İstatistikler | ROLE, STAT | Tamamlandı | [019-roles-and-statistics.md](019-roles-and-statistics.md) |
 | PDD-020 | Testler ve Yetki Senaryoları | TEST, AUTHZ | Tamamlandı | [020-tests-and-authorization.md](020-tests-and-authorization.md) |
+| PDD-021 | Son Kontrol ve İzlenebilirlik | Tümü | Tamamlandı | [021-final-check.md](021-final-check.md) |

@@ -59,12 +59,12 @@ kayıtlarını gösteren istatistik ekranını yaz.
 | T-STAT-01 | Başvurular duruma ve kategoriye göre sayılır | Birim testi | ✅ |
 | T-STAT-02 | Jüri ilerlemesi yalnızca seçki filmleriyle hesaplanır | Birim testi | ✅ |
 | T-STAT-03 | Kullanıcılar rollere göre sayılır | Birim testi | ✅ |
-| T-ROLE-05 | Admin rolleri, kullanıcı sayılarını ve yetkileri görür; Admin'in kilitli yetkileri değiştirilemez | Manuel | |
-| T-ROLE-06 | Direktör'den `venue.manage` kaldırılır; Direktör tekrar girişte Mekan Yönetimi'ni görmez; yetki geri verilince görür | Manuel | |
-| T-ROLE-07 | Direktör oturumu açıkken `roles/director` dizisinden `venue.manage` Console'da kaldırılır; mekan kaydetme sunucu tarafından reddedilir | Manuel | |
-| T-ROLE-08 | "Varsayılanlara dön" matrisi geri yükler, denetim kaydı oluşur | Manuel | |
-| T-STAT-04 | Admin ve Direktör istatistikleri görür; dönem değiştirilince sayılar güncellenir | Manuel | |
-| T-STAT-05 | Son denetim kayıtları yalnızca Admin'de görünür | Manuel | |
+| T-ROLE-05 | Admin rolleri, kullanıcı sayılarını ve yetkileri görür; Admin'in kilitli yetkileri değiştirilemez | Manuel | ✅ |
+| T-ROLE-06 | Direktör'den `venue.manage` kaldırılır; Direktör tekrar girişte Mekan Yönetimi'ni görmez; yetki geri verilince görür | Manuel | ✅ |
+| T-ROLE-07 | Direktör oturumu açıkken `roles/director` dizisinden `venue.manage` Console'da kaldırılır; mekan kaydetme sunucu tarafından reddedilir | Manuel | ✅ |
+| T-ROLE-08 | "Varsayılanlara dön" matrisi geri yükler, denetim kaydı oluşur | Manuel | ✅ |
+| T-STAT-04 | Admin ve Direktör istatistikleri görür; dönem değiştirilince sayılar güncellenir | Manuel | ✅ |
+| T-STAT-05 | Son denetim kayıtları yalnızca Admin'de görünür | Manuel | ✅ |
 
 ## 8. Sonuç
 

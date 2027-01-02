@@ -309,7 +309,7 @@ erDiagram
 | DI-06 | Başvurusu olan film silinemez | `FilmService` silmeden önce `submissions` sorgular |
 | DI-07 | Başvurusu olan kategori ve dönem silinemez | `EditionService` silmeden önce kontrol eder |
 | DI-08 | Gösterimi olan mekan silinemez | `VenueService` silmeden önce kontrol eder |
-| DI-09 | Film silinince ekip üyeleri ve favorileri de silinir | `FilmService` toplu silme (batch) yapar |
+| DI-09 | Film silinince ekip üyeleri de silinir | `FilmService` toplu silme (batch) yapar; favori yalnızca seçki filmine eklenir ve seçki filmi silinemez (DI-06) |
 | DI-10 | Puan alanları 1–10 arasındadır | Formda validasyon + Security Rules |
 | DI-11 | Zaman alanları sunucu saatiyle yazılır | `FieldValue.serverTimestamp()` |
 
