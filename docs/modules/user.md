@@ -35,6 +35,23 @@ listelemesi, araması, rollerini değiştirmesi ve hesapları aktif/pasif yapmas
 | Kullanıcı listesi | Menü: `user.manage` | `users` read: sahibi veya `user.manage`, `jury.assign`, `stats.view` |
 | Rol / aktiflik değiştirme | Kendi kaydı kilitli (BR-13) | `users` update: `isAdmin() && !isOwner`, yalnızca `role`, `isActive`, `updatedAt` |
 
+## Hata yönetimi ve validasyon
+
+Servisler iş kuralı ihlallerinde Türkçe mesajlı `AppException` fırlatır; ekranlar bu mesajı SnackBar ile, yükleme hatalarını `ErrorView` ("Tekrar dene") ile gösterir. Security Rules'un reddettiği istekler de aynı yolla kullanıcıya hata olarak yansır.
+
+- Profil: ad soyad zorunlu.
+- Rol değişikliği: "Kendi rolünü değiştiremezsin.", "Geçersiz rol.", "Kullanıcı zaten bu rolde." (BR-13)
+- Aktiflik: "Kendi hesabını pasif yapamazsın." (BR-13)
+- Admin kendi kaydına dokunduğunda düzenleme diyaloğu açılmaz, bilgi mesajı gösterilir.
+
+## Diğer modüllerle ilişkiler
+
+- **AUTH:** Pasif yapılan kullanıcı girişte engellenir.
+- **ROLE:** Rol seçenekleri `AppRoles`; yeni rol bir sonraki girişte menüye yansır.
+- **NOTIF:** Rol değişikliğinde kullanıcıya bildirim gönderilir.
+- **STAT:** Rol değişikliği ve pasifleştirme denetim kaydına yazılır; kullanıcı sayıları istatistiklerde kullanılır.
+- **JURY:** Jüri atama ekranı `jury` rolündeki aktif kullanıcıları listeler.
+
 ## Testler
 
 - Otomatik: T-USER-01 – 05 (`test/user_test.dart`)

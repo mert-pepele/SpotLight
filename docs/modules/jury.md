@@ -36,6 +36,24 @@ filmlerini 5 kriterde 1–10 arası puanlaması.
 | Puan verme / güncelleme (BR-08, BR-09) | Yalnızca atanan kategori, `judging` aşaması | `scores` create/update: `can('score.submit')`, kendi puanı, atama var, başvuru `shortlisted`, dönem `judging`, puanlar 1–10 |
 | Puanları görme (BR-10) | Jüri yalnızca kendi puanını görür | `scores` read: `score.view_all`, `stats.view` veya puanı veren jüri |
 
+## Hata yönetimi ve validasyon
+
+Servisler iş kuralı ihlallerinde Türkçe mesajlı `AppException` fırlatır; ekranlar bu mesajı SnackBar ile, yükleme hatalarını `ErrorView` ("Tekrar dene") ile gösterir. Security Rules'un reddettiği istekler de aynı yolla kullanıcıya hata olarak yansır.
+
+- Atama: "Yalnızca jüri rolündeki kullanıcılar atanabilir.", "Bu jüri üyesi bu kategoriye zaten atanmış." (DI-04)
+- "Tamamlanmış dönemde jüri ataması değiştirilemez.", "Puan vermiş jüri üyesinin ataması kaldırılamaz."
+- Puan: "Puanlama yalnızca jüri değerlendirmesi aşamasında yapılabilir.", "Puanlar 1 ile 10 arasında olmalıdır." (BR-09, DI-10);
+  kaydırıcı 1–10 dışına çıkmaz, Security Rules aynı aralığı ayrıca denetler.
+
+## Diğer modüllerle ilişkiler
+
+- **USER:** Atanabilecek kişiler `jury` rolündeki aktif kullanıcılardır.
+- **FEST:** Puanlama `judging` aşamasında açılır, `completed` olunca atamalar kilitlenir.
+- **SUB:** Yalnızca atanan kategorinin `shortlisted` başvuruları puanlanır.
+- **NOTIF:** Atama yapılınca jüriye bildirim gider.
+- **AWD:** Puan ortalamaları ödül sıralamasını oluşturur.
+- **STAT:** Puanlama ilerlemesi istatistik ekranında gösterilir.
+
 ## Testler
 
 - Otomatik: T-JURY-01 – 03 (`jury_test.dart`), T-SCORE-01 – 04 (`score_test.dart`), DI-03 ve ortalama (`models_test.dart`), puan aralığı (`validators_test.dart`)

@@ -84,17 +84,18 @@ Her durum değişikliğinde ilgili kullanıcılara uygulama içi bildirim gönde
 - Web ve masaüstü sürümleri
 - Çoklu dil desteği (arayüz Türkçedir)
 
-## 8. Ders gereksinimleriyle eşleştirme
+## 8. Kapsam özeti
 
-| Ders gereksinimi | SpotLight'ta karşılığı | İlgili doküman |
+| Alan | SpotLight'ta karşılığı | İlgili doküman |
 |---|---|---|
-| En az 15 tablo/koleksiyon | 18 Firestore koleksiyonu | `04-database-design.md` (PDD-003) |
-| En az 15 ekran | 28 ekran | `02-functional-requirements.md` §11 |
+| Veri modeli | 18 Firestore koleksiyonu | `04-database-design.md` (PDD-003) |
+| Ekranlar | 28 ekran | `02-functional-requirements.md` §12 |
 | Online backend | Firebase Authentication + Cloud Firestore | `03-technical-architecture.md` |
 | Kimlik doğrulama | Kayıt, giriş, çıkış, şifre sıfırlama, oturum | `02-functional-requirements.md` §3 |
-| Backend'de yetkilendirme | Firestore Security Rules | `06-authentication-authorization.md` (PDD-006) |
+| Backend'de yetkilendirme | Firestore Security Rules | `06-authentication-authorization.md` (PDD-007) |
 | Çoklu rol | 6 rol, merkezi rol–yetki yapısı | Bu doküman §4 |
 | İşlem bazlı yetki (CRUD) | Rol ve kayıt sahibine göre oluşturma/okuma/güncelleme/silme | `06-authentication-authorization.md` |
 | Loading / Error / Empty | Tüm veri ekranlarında | `03-technical-architecture.md` §5 |
 | Android | Android emülatörü (API 37) üzerinde doğrulanır | `prompts/001-project-setup.md` |
-| PDD dokümantasyonu | `docs/` ve `docs/prompts/` | `prompts/README.md` |
+| PDD dokümantasyonu | `docs/`, `docs/modules/` (13 modül) ve `docs/prompts/` (21 prompt) | `prompts/README.md`, `modules/README.md` |
+| Test | 98 otomatik test, 67 manuel senaryo, 11 Security Rules senaryosu | `07-test-report.md` |

@@ -3,7 +3,7 @@
 ## 1. Prompt kimliği
 
 - Prompt ID: PDD-003
-- Prompt sürümü: 1.0.0
+- Prompt sürümü: 1.0.1 (02.01.2027: ifade düzenlemesi)
 - Geliştirme aşaması: Veri modeli ve Firestore koleksiyon tasarımı
 - Önceki adımlar: PDD-001 v1.1 (mimari), PDD-002 (gereksinimler)
 
@@ -15,7 +15,7 @@ ve ekran envanterini karşılayacak Cloud Firestore veri modelini tasarla ve
 
 ## 3. Girdiler
 
-- Ders gereksinimi: en az 15 koleksiyon, koleksiyonlar arası anlamlı ilişkiler,
+- Hedef: en az 15 koleksiyon, koleksiyonlar arası anlamlı ilişkiler,
   veri bütünlüğü ve CRUD işlemleri.
 - Durum değerleri: `02-functional-requirements.md` §2.
 - İş kuralları: `02-functional-requirements.md` §11 (BR-01 – BR-15).

@@ -3,7 +3,7 @@
 ## 1. Prompt kimliği
 
 - Prompt ID: PDD-002
-- Prompt sürümü: 1.0.0
+- Prompt sürümü: 1.0.1 (02.01.2027: ifade düzenlemesi)
 - Proje adı: SpotLight
 - Geliştirme aşaması: Gereksinim analizi
 - Önceki adım: PDD-001 (proje kurulumu ve mimari standartlar)
@@ -18,7 +18,7 @@ yetkilendirme ve modüller) referansıdır.
 
 ## 3. Girdiler
 
-- Ders proje gereksinimleri: en az 15 koleksiyon, en az 15 ekran, online backend,
+- Teknik hedefler: en az 15 koleksiyon, en az 15 ekran, online backend,
   kimlik doğrulama, backend tarafında yetkilendirme, çoklu rol, Android desteği, PDD.
 - Proje fikri: Kısa film festivali başvuru, ön eleme, jüri değerlendirmesi, ödül ve
   gösterim programı yönetimi.
@@ -28,7 +28,7 @@ yetkilendirme ve modüller) referansıdır.
 ## 4. Yapılacaklar
 
 1. `docs/01-project-overview.md` dosyasını oluştur: amaç, problem, kapsam, roller,
-   ana iş akışı, kapsam dışı konular ve ders gereksinimleriyle eşleştirme tablosu.
+   ana iş akışı, kapsam dışı konular ve kapsam özeti tablosu.
 2. `docs/02-functional-requirements.md` dosyasını oluştur: modül bazında numaralı
    fonksiyonel gereksinimler (FR), iş kuralları (BR), durum geçişleri, ekran envanteri
    ve fonksiyonel olmayan gereksinimler (NFR).

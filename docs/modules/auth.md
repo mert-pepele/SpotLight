@@ -41,6 +41,22 @@ Kullanıcının e-posta ve şifreyle kayıt olması, giriş ve çıkış yapmas�
 | BR-01 Kayıtta yalnızca İzleyici / Yapımcı | Kayıt formunda yalnızca `AppRoles.selfRegister` | `users` create: `role in ['viewer','filmmaker']`, `isActive == true`, e-posta token ile aynı |
 | BR-02 Pasif kullanıcı erişemez | Girişte uyarı ve çıkış | Tüm yetki fonksiyonları `isActive()` içerir |
 
+## Hata yönetimi ve validasyon
+
+Servisler iş kuralı ihlallerinde Türkçe mesajlı `AppException` fırlatır; ekranlar bu mesajı SnackBar ile, yükleme hatalarını `ErrorView` ("Tekrar dene") ile gösterir. Security Rules'un reddettiği istekler de aynı yolla kullanıcıya hata olarak yansır.
+
+- Form: e-posta biçimi, şifre en az 6 karakter, ad soyad zorunlu, kayıtta şifre tekrarı eşleşmeli (`validators.dart`).
+- Kayıtta yalnızca İzleyici / Yapımcı: aksi hâlde "Bu rol kayıt sırasında seçilemez."
+- Firebase hata kodları Türkçeye çevrilir: "E-posta veya şifre hatalı.", "Bu e-posta ile zaten bir hesap var.",
+  "Şifre çok zayıf.", "Çok fazla deneme yapıldı.", "İnternet bağlantısı yok."
+- Pasif hesap: "Hesabınız pasif durumda. Yöneticiyle iletişime geçin." ve oturum kapatılır (BR-02).
+
+## Diğer modüllerle ilişkiler
+
+- **USER:** Kayıt `users` dokümanını oluşturur; profil ve ayarlar bu dokümanı kullanır.
+- **ROLE:** Giriş sonrası `SessionService` kullanıcının rol dokümanını yükler; menü ve butonlar `can()` ile bu veriye bağlıdır.
+- **Tüm modüller:** Oturum açmamış kullanıcı açılış ekranından giriş ekranına yönlendirilir; Security Rules `isActive()` ile her isteği denetler.
+
 ## Testler
 
 - Otomatik: T-AUTH-01 – 04 (`test/widget_test.dart`), BR-01 (`test/seed_data_test.dart`), doğrulamalar (`test/validators_test.dart`)

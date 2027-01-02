@@ -27,7 +27,7 @@ Tip gösterimi: `string`, `number`, `bool`, `timestamp`, `array<string>`.
 | 17 | `notifications` | Uygulama içi bildirimler | Otomatik |
 | 18 | `audit_logs` | Kritik işlemlerin denetim kaydı | Otomatik |
 
-Toplam: **18 koleksiyon** (ders gereksinimi: en az 15).
+Toplam: **18 koleksiyon**.
 
 ## 2. Koleksiyon alanları
 

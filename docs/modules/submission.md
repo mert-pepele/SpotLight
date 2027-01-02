@@ -40,6 +40,23 @@ gerekirse geri çekmesi ve sürecini takip etmesi.
 | Silme (BR-05) | Yalnızca taslak | delete: sahibi, `draft` |
 | Okuma (BR-06) | Sorgular `ownerId == uid` | read: sahibi, `submission.review`, `stats.view` veya `shortlisted` |
 
+## Hata yönetimi ve validasyon
+
+Servisler iş kuralı ihlallerinde Türkçe mesajlı `AppException` fırlatır; ekranlar bu mesajı SnackBar ile, yükleme hatalarını `ErrorView` ("Tekrar dene") ile gösterir. Security Rules'un reddettiği istekler de aynı yolla kullanıcıya hata olarak yansır.
+
+- Kategori uygunluğu: film süresi kategorinin üst sınırını aşarsa hata (`validateCategoryFit`).
+- "Bu film bu döneme zaten başvurmuş." (BR-04), "Bu dönem başvuru kabul etmiyor." (BR-03)
+- "Yalnızca taslak başvuru düzenlenebilir / gönderilebilir / silinebilir." (BR-05)
+- "Dönemin başvuru süresi kapanmış." — gönderme, bitiş tarihinden sonra engellenir.
+- Geri çekme butonu yalnızca `canWithdraw` doğruysa görünür.
+
+## Diğer modüllerle ilişkiler
+
+- **FILM:** Başvuru bir filme bağlıdır; başvurusu olan film silinemez.
+- **FEST:** Dönem durumu başvuru oluşturma, gönderme ve geri çekmeyi belirler; kategori seçimi dönemin kategorileridir.
+- **SCR:** Gönderilmiş başvurular ön eleme kuyruğuna düşer; karar ve not başvuru detayında görünür.
+- **JURY, AWD, PROG, DISC:** Yalnızca `shortlisted` başvurular puanlanır, ödül alır, programa eklenir ve Keşfet'te listelenir.
+
 ## Testler
 
 - Otomatik: T-SUB-01 – 10 (`test/submission_test.dart`), DI-01 (`models_test.dart`)

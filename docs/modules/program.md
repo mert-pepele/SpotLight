@@ -34,6 +34,19 @@ kullanıcılara gün ve mekana göre sunulması.
 | Gösterim ekleme (BR-12) | Buton: `schedule.manage`; yalnızca seçki filmleri, çakışma kontrolü | `screenings` write: `can('schedule.manage')`; çakışma servis katmanında |
 | Programı görme | — | `venues`, `screenings` read: aktif kullanıcı |
 
+## Hata yönetimi ve validasyon
+
+Servisler iş kuralı ihlallerinde Türkçe mesajlı `AppException` fırlatır; ekranlar bu mesajı SnackBar ile, yükleme hatalarını `ErrorView` ("Tekrar dene") ile gösterir. Security Rules'un reddettiği istekler de aynı yolla kullanıcıya hata olarak yansır.
+
+- Mekan: salon adı ve adres zorunlu, kapasite sayı aralığı kontrolünden geçer.
+- Gösterim: "Gösterim festival tarihleri içinde olmalıdır (...)"; aynı salonda çakışma varsa çakışan gösterimin salonu, saati ve filmi mesajda yazılır (BR-12).
+- Silme: "Gösterimi olan mekan silinemez." (DI-08)
+
+## Diğer modüllerle ilişkiler
+
+- **SUB, FILM:** Gösterim eklenebilecek filmler seçkideki filmlerdir; programdan film detayına geçilir.
+- **FEST:** Gösterim tarihleri dönemin festival tarihleriyle sınırlıdır.
+
 ## Testler
 
 - Otomatik: T-PROG-01 – 06 (`test/program_test.dart`), çakışma kuralı (`models_test.dart`, 3 test)

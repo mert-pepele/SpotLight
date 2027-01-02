@@ -3,14 +3,14 @@
 ## 1. Prompt kimliği
 
 - Prompt ID: PDD-021
-- Prompt sürümü: 1.0.0
+- Prompt sürümü: 1.0.1 (02.01.2027: ifade düzenlemesi)
 - Modül: Tümü
 - Ekranlar: —
 - Önceki adımlar: PDD-001 – PDD-020
 
 ## 2. Amaç ve kapsam
 
-Projeyi teslim öncesi ders gereksinimlerine göre denetle. Eksik dokümanları tamamla,
+Projeyi teslim öncesi kapsam hedeflerine göre denetle. Eksik dokümanları tamamla,
 gereksinimden koda ve teste izlenebilirliği göster, doküman–kod tutarsızlıklarını düzelt ve
 repodan yerel araç dosyalarını çıkar. Yeni özellik ekleme.
 
@@ -19,7 +19,7 @@ repodan yerel araç dosyalarını çıkar. Yeni özellik ekleme.
 | Bulgu | Yapılan |
 |---|---|
 | `docs/modules/` klasörü boştu | 13 modül dokümanı ve indeks eklendi |
-| README kurulum ve gereksinim eşleşmesi içermiyordu | README yeniden yazıldı: ders gereksinimleri tablosu, izlenebilirlik, kurulum, demo hesaplar |
+| README kurulum ve gereksinim eşleşmesi içermiyordu | README yeniden yazıldı: kapsam özeti tablosu, izlenebilirlik, kurulum, demo hesaplar |
 | DI-09 favorilerin de silindiğini söylüyordu, kod yalnızca ekibi siliyor | DI-09 koda göre düzeltildi (favori yalnızca seçki filmine eklenir; seçki filminin başvurusu olduğu için silinemez) |
 | NFR-05 (sayfalı listeler) yalnızca denetim kayıtlarında uygulanmış | Test raporunun "Bilinen sınırlamalar" bölümüne eklendi |
 | `.agents/`, `.claude/`, `skills-lock.json` (Firebase CLI araç dosyaları) PDD-004'ten beri repodaydı | Repodan çıkarıldı, `.gitignore`'a eklendi (yerelde duruyor) |
@@ -27,6 +27,7 @@ repodan yerel araç dosyalarını çıkar. Yeni özellik ekleme.
 | `ComingSoonScreen` artık hiçbir menüden açılmıyor | Bilerek bırakıldı: ekranı tanımlanmamış menü elemanı için yedek sayfa; T-HOME-08 bu nedenle "uygulanamaz" olarak işaretlendi |
 | Canlı veritabanında roller ve demo verisi yoktu | Admin "Rolleri ve yetkileri yükle" ile rolleri yükledi (06 §5); 6 test hesabıyla uçtan uca festival senaryosu çalıştırıldı, demo verisi oluştu |
 | 006–018 manuel test sonuçları doğrulanmamıştı | 02.01.2027'de uçtan uca senaryoda tüm manuel testler çalıştırıldı; PDD-019 manuel testleri ve Rules Playground senaryoları tamamlandı |
+| Hata yönetimi / validasyon ve modül ilişkileri ayrı başlık olarak yoktu | 13 modül dokümanına "Hata yönetimi ve validasyon" ve "Diğer modüllerle ilişkiler" bölümleri eklendi; 01 ve 03'teki eski ifadeler düzeltildi |
 
 ## 4. Güvenlik kontrolü
 

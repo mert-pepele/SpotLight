@@ -22,12 +22,12 @@ arşivlenmiş ve kod bu dokümanlar referans alınarak üretilmiştir.
 
 Flutter 3.47 · Dart 3.13 · Firebase Authentication · Cloud Firestore (europe-west3) · Firestore Security Rules · Android
 
-## Ders gereksinimlerinin karşılanması
+## Kapsam özeti
 
-| Gereksinim | Karşılama | Kanıt |
+| Alan | Karşılama | Kanıt |
 |---|---|---|
-| En az 15 tablo / koleksiyon, ilişkiler ve CRUD | 18 Firestore koleksiyonu, ilişki diyagramı, deterministik kimliklerle bütünlük kuralları | [04-database-design.md](docs/04-database-design.md) |
-| En az 15 ekran, navigasyon, backend bağlantısı | 28 ekran; her veri ekranında yükleniyor / hata / boş durumları; farklı ekran boyutlarına uyumlu | [02 §12](docs/02-functional-requirements.md), [05-ui-ux-guidelines.md](docs/05-ui-ux-guidelines.md) |
+| Veri modeli, ilişkiler ve CRUD | 18 Firestore koleksiyonu, ilişki diyagramı, deterministik kimliklerle bütünlük kuralları | [04-database-design.md](docs/04-database-design.md) |
+| Ekranlar, navigasyon, backend bağlantısı | 28 ekran; her veri ekranında yükleniyor / hata / boş durumları; farklı ekran boyutlarına uyumlu | [02 §12](docs/02-functional-requirements.md), [05-ui-ux-guidelines.md](docs/05-ui-ux-guidelines.md) |
 | Online backend, mock veri yok | Firebase Authentication + Cloud Firestore | `lib/firebase_options.dart`, `lib/services/` |
 | Kimlik doğrulama | Kayıt, giriş, çıkış, oturumun korunması, şifre sıfırlama, pasif hesap kontrolü | [modules/auth.md](docs/modules/auth.md) |
 | Rol bazlı yetkilendirme | 6 rol, 17 yetki; menü ve ekranlar yetkiye göre | [06 §2](docs/06-authentication-authorization.md), [modules/role.md](docs/modules/role.md) |

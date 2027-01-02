@@ -34,6 +34,20 @@ istatistikleri; kritik işlemlerin değiştirilemez denetim kaydı.
 | Denetim kayıtlarını görme | Bölüm: `audit.view` | `audit_logs` read: `can('audit.view')` |
 | Denetim kaydı yazma | Servisler | create: aktif kullanıcı, `actorId == uid`; update/delete: `false` |
 
+## Hata yönetimi ve validasyon
+
+Servisler iş kuralı ihlallerinde Türkçe mesajlı `AppException` fırlatır; ekranlar bu mesajı SnackBar ile, yükleme hatalarını `ErrorView` ("Tekrar dene") ile gösterir. Security Rules'un reddettiği istekler de aynı yolla kullanıcıya hata olarak yansır.
+
+- Ekran salt okunurdur; yükleme hatasında `ErrorView` ve "Tekrar dene" gösterilir.
+- Dönem yoksa bilgi kartı, başvuru veya jüri ataması yoksa ilgili bölümde açıklama metni gösterilir.
+- Denetim kayıtları değiştirilemez ve silinemez (Security Rules).
+
+## Diğer modüllerle ilişkiler
+
+- **SUB, JURY, USER:** İstatistiklerin veri kaynakları.
+- **FEST, SCR, AWD, USER, ROLE:** Denetim kaydı yazan modüller.
+- **ROLE:** Ekran `stats.view`, denetim bölümü `audit.view` yetkisine bağlıdır.
+
 ## Testler
 
 - Otomatik: T-STAT-01 – 03 (`test/role_stats_test.dart`)

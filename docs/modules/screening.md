@@ -33,6 +33,23 @@
 | Karar verme (BR-07) | Panel yalnızca `screening.decide`; retde not zorunlu | `submissions` update: `submitted → shortlisted/rejected`, dönem `screening`; `screening_reviews` create: retde not zorunlu |
 | Kararı değiştirme | Yok | `screening_reviews` update/delete: `false` |
 
+## Hata yönetimi ve validasyon
+
+Servisler iş kuralı ihlallerinde Türkçe mesajlı `AppException` fırlatır; ekranlar bu mesajı SnackBar ile, yükleme hatalarını `ErrorView` ("Tekrar dene") ile gösterir. Security Rules'un reddettiği istekler de aynı yolla kullanıcıya hata olarak yansır.
+
+- "Yalnızca gönderilmiş başvurulara karar verilebilir.", "Dönem ön eleme aşamasında değil." (BR-07)
+- "Reddetme kararında not zorunludur." — hem formda hem Security Rules'ta denetlenir.
+- "Geçersiz karar." — yalnızca `shortlisted` / `rejected` kabul edilir.
+- Verilen karar değiştirilemez; karar paneli yerine karar özeti gösterilir.
+
+## Diğer modüllerle ilişkiler
+
+- **SUB:** Başvuru durumunu değiştirir; yapımcı kararı ve notu başvuru detayında görür.
+- **FILM:** Seçkiye alınan filmi herkese açar (`isPublic`).
+- **NOTIF:** Yapımcıya karar bildirimi gönderir.
+- **STAT:** Her karar denetim kaydına yazılır.
+- **FEST:** Kuyruk yalnızca `screening` durumundaki dönemlerde karar almaya izin verir.
+
 ## Testler
 
 - Otomatik: T-SCR-01 – 06 (`test/screening_test.dart`)

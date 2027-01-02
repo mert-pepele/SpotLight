@@ -36,6 +36,22 @@ Yapımcının filmlerini ve ekip üyelerini yönetmesi; seçkiye kalan filmlerin
 | Film okuma | — | `isPublic`, sahibi veya `submission.review`, `score.submit`, `schedule.manage` |
 | Ekip üyesi | Filmin sahibi | `crew_members` create/update: filmin sahibi |
 
+## Hata yönetimi ve validasyon
+
+Servisler iş kuralı ihlallerinde Türkçe mesajlı `AppException` fırlatır; ekranlar bu mesajı SnackBar ile, yükleme hatalarını `ErrorView` ("Tekrar dene") ile gösterir. Security Rules'un reddettiği istekler de aynı yolla kullanıcıya hata olarak yansır.
+
+- Form: film adı ve özet zorunlu; süre ve yapım yılı sayı aralığı kontrolünden geçer; video bağlantısı zorunlu ve `http(s)` ile başlamalı (BR-15); poster bağlantısı isteğe bağlı.
+- Ekip üyesi: ad soyad ve görev zorunlu.
+- Silme: "Başvurusu olan film silinemez." (DI-06); bulunamayan kayıt: "Film bulunamadı."
+
+## Diğer modüllerle ilişkiler
+
+- **SUB:** Film detayından başvuru yapılır; başvuru film süresini kategori sınırıyla karşılaştırır.
+- **SCR:** Seçkiye alınan film `isPublic` olur ve herkese açılır.
+- **JURY:** Puanlama formu film bilgisini ve bağlantısını gösterir.
+- **PROG:** Gösterimler seçkideki filmler için planlanır.
+- **DISC:** Keşfet kataloğu ve favoriler film verisini kullanır.
+
 ## Testler
 
 - Otomatik: T-FILM-01 – 03 (`test/film_test.dart`), film dönüşümü (`models_test.dart`), bağlantı doğrulaması (`validators_test.dart`)

@@ -40,6 +40,21 @@ menülerin ve Security Rules'un aynı matrisi kullanması; Admin'in matrisi uygu
 
 Bir yetki değiştiğinde backend hemen etkilenir; menü kullanıcının bir sonraki girişinde güncellenir.
 
+## Hata yönetimi ve validasyon
+
+Servisler iş kuralı ihlallerinde Türkçe mesajlı `AppException` fırlatır; ekranlar bu mesajı SnackBar ile, yükleme hatalarını `ErrorView` ("Tekrar dene") ile gösterir. Security Rules'un reddettiği istekler de aynı yolla kullanıcıya hata olarak yansır.
+
+- Yalnızca tanımlı 17 yetki kodu kaydedilebilir: aksi hâlde "Tanımsız yetki: ..."
+- Admin rolünden `user.manage` / `role.manage` kaldırılamaz: "Admin rolünden kullanıcı ve rol yönetimi yetkileri kaldırılamaz."
+- Değişiklik yoksa kaydedilmez: "Kaydedilecek bir değişiklik yok."
+- Roller yüklenmemişse ana sayfada Admin'e uyarı kartı ve "Rolleri ve yetkileri yükle" butonu gösterilir.
+
+## Diğer modüllerle ilişkiler
+
+- **Tüm modüller:** Her menü elemanı ve yetkiye bağlı buton `can()` ile, her yazma/okuma kuralı Security Rules'taki `can()` ile bu matrise bağlıdır.
+- **USER:** Kullanıcıya rol atanması S26'dadır; S27 rolün içeriğini (yetkileri) yönetir.
+- **STAT:** Yetki değişiklikleri denetim kaydına yazılır; rol başına kullanıcı sayısı `StatsService.countByRole` ile hesaplanır.
+
 ## Testler
 
 - Otomatik: `test/seed_data_test.dart` (4), T-HOME-01 – 04 (`menu_test.dart`), T-ROLE-01 – 04

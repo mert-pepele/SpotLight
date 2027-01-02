@@ -32,6 +32,19 @@ filmlerin favorilere eklenmesi.
 | Seçkiyi görme | Yalnızca seçki filmleri listelenir | `submissions` read: `status == 'shortlisted'`; `films` read: `isPublic` |
 | Favoriler | Yalnızca kendi favorileri | `favorites`: yalnızca sahibi okur / ekler / siler, kimlik biçimi zorunlu |
 
+## Hata yönetimi ve validasyon
+
+Servisler iş kuralı ihlallerinde Türkçe mesajlı `AppException` fırlatır; ekranlar bu mesajı SnackBar ile, yükleme hatalarını `ErrorView` ("Tekrar dene") ile gösterir. Security Rules'un reddettiği istekler de aynı yolla kullanıcıya hata olarak yansır.
+
+- Kullanıcı girişi yalnızca arama metnidir; Türkçe büyük/küçük harf farkı `normalize` ile giderilir ("SON" = "son").
+- Sonuç yoksa `EmptyView` gösterilir; favori ekleme/çıkarma hataları SnackBar ile bildirilir.
+
+## Diğer modüllerle ilişkiler
+
+- **SUB:** Katalog `shortlisted` başvurulardan üretilir.
+- **FILM:** Film bilgisi ve detay ekranı; favori butonu film detayında da bulunur.
+- **FEST:** Dönem ve kategori filtreleri.
+
 ## Testler
 
 - Otomatik: T-DISC-01 – 06 (`test/discover_test.dart`)

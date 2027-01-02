@@ -13,7 +13,7 @@ Sürüm: 1.1.0 (bkz. `prompts/001-project-setup.md` değişiklik geçmişi)
 | Durum yönetimi | StatefulWidget + setState | Ek paket yok |
 | Yönlendirme | Navigator + MaterialPageRoute | Ek paket yok |
 
-Planlanan paketler (PDD-004'te eklenecek): `firebase_core`, `firebase_auth`,
+Kullanılan paketler (PDD-004'te eklendi): `firebase_core`, `firebase_auth`,
 `cloud_firestore`, `intl`. Bunların dışında paket eklenmez.
 
 ## 2. Katmanlar

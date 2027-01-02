@@ -14,7 +14,7 @@
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
 | 1.0.0 | 14.12.2026 | İlk sürüm: provider + go_router, Provider → Repository → Service katmanları |
-| 1.1.0 | 18.12.2026 | Mimari sadeleştirildi: StatefulWidget + setState, Ekran → Service → Firebase, Navigator ile yönlendirme. Gerekçe: ders örnek projeleriyle aynı sadelik seviyesi ve 10 günlük geliştirme süresi. `providers/`, `repositories/`, `core/routes/`, `core/errors/` klasörleri kaldırıldı. |
+| 1.1.0 | 18.12.2026 | Mimari sadeleştirildi: StatefulWidget + setState, Ekran → Service → Firebase, Navigator ile yönlendirme. Gerekçe: orta ölçekli bir proje için yeterli sadelik ve 10 günlük geliştirme süresi. `providers/`, `repositories/`, `core/routes/`, `core/errors/` klasörleri kaldırıldı. |
 
 ## 3. Projenin amacı
 

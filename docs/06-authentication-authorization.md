@@ -111,9 +111,9 @@ Bu işlemler ilgili rollerin sorumluluğundadır (görev ayrılığı).
 | No | Senaryo | Yöntem | Beklenen | Sonuç |
 |---|---|---|---|---|
 | T-AUTHZ-01 | Admin rolleri ve yetkileri yükler | Uygulama | 6 rol, 17 yetki oluşur | ✅ |
-| T-AUTHZ-02 | Bir kullanıcı başka kullanıcının `users` dokümanını okur | Rules Playground | Reddedilir | |
-| T-AUTHZ-03 | Kayıtta `role: admin` ile `users` dokümanı oluşturulur | Rules Playground | Reddedilir | |
-| T-AUTHZ-04 | Giriş yapmamış kullanıcı `roles` okur | Rules Playground | İzin verilir | |
-| T-AUTHZ-05 | İzleyici reddedilmiş bir başvuruyu okur | Rules Playground | Reddedilir | |
+| T-AUTHZ-02 | Bir kullanıcı başka kullanıcının `users` dokümanını okur | Rules Playground | Reddedilir | ✅ |
+| T-AUTHZ-03 | Kayıtta `role: admin` ile `users` dokümanı oluşturulur | Rules Playground | Reddedilir | ✅ |
+| T-AUTHZ-04 | Giriş yapmamış kullanıcı `roles` okur | Rules Playground | İzin verilir | ✅ |
+| T-AUTHZ-05 | İzleyici reddedilmiş bir başvuruyu okur | Rules Playground | Reddedilir | ✅ |
 | T-AUTHZ-06 | Rol bazlı ekran ve işlem testleri | Modül adımlarında | — | PDD-008 – PDD-019 |
-| T-AUTHZ-07 | Oturum açıkken rolden yetki kaldırılır, aynı işlem tekrar denenir | Uygulama + Console | Sunucu reddeder (PERMISSION_DENIED) | |
+| T-AUTHZ-07 | Oturum açıkken rolden yetki kaldırılır, aynı işlem tekrar denenir | Uygulama + Console | Sunucu reddeder (PERMISSION_DENIED) | ✅ |

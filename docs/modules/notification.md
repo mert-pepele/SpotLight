@@ -40,6 +40,20 @@ listelemesi, okundu işaretlemesi ve silmesi.
 | Okundu işaretleme | — | update: alıcı, yalnızca `isRead` |
 | Başkasına bildirim oluşturma | İlgili servislerde | create: kendisine veya `can('notification.send')`, `isRead == false` |
 
+## Hata yönetimi ve validasyon
+
+Servisler iş kuralı ihlallerinde Türkçe mesajlı `AppException` fırlatır; ekranlar bu mesajı SnackBar ile, yükleme hatalarını `ErrorView` ("Tekrar dene") ile gösterir. Security Rules'un reddettiği istekler de aynı yolla kullanıcıya hata olarak yansır.
+
+- Bildirim oluşturma kullanıcı girdisi içermez; servisler tarafından üretilir.
+- Silme iyimser yapılır: liste hemen güncellenir, sunucu hatasında liste yeniden yüklenir ve hata gösterilir.
+- Ayarlarda bildirim tercihi kapalıysa rozet gizlenir, bildirimler kaydedilmeye devam eder.
+
+## Diğer modüllerle ilişkiler
+
+- **SCR, JURY, USER, AWD:** Bildirimleri oluşturan olaylar (yukarıdaki tablo).
+- **USER:** `notificationsEnabled` tercihi ana sayfa rozetini kontrol eder.
+- **ROLE:** Başkasına bildirim oluşturmak `notification.send` yetkisi ister.
+
 ## Testler
 
 - Manuel: T-NOTIF-01, T-NOTIF-02, T-SCR-11, T-JURY-05, T-AWD-10, T-USER-08

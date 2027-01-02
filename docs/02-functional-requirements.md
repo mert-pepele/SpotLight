@@ -182,7 +182,7 @@ submitted → withdrawn
 | S27 | Rol ve Yetki Yönetimi | Admin | FR-ROLE-01–04 |
 | S28 | İstatistikler | Admin, Direktör | FR-STAT-01 |
 
-Toplam: **28 ekran** (ders gereksinimi: en az 15).
+Toplam: **28 ekran**.
 
 ## 13. Fonksiyonel olmayan gereksinimler
 

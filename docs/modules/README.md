@@ -1,7 +1,9 @@
 # Modül Dokümanları
 
 Her modül dokümanı; amacı, ekranları, kullandığı koleksiyonları, kod dosyalarını, yetkilendirme
-kurallarını (arayüz ve backend) ve testlerini bir arada gösterir. Gereksinim kodları
+kurallarını (arayüz ve backend), hata yönetimi ve validasyon kurallarını, diğer modüllerle
+ilişkilerini ve testlerini bir arada gösterir. Tüm modüller `../../AGENTS.md` ve
+`../03-technical-architecture.md` §6'daki kodlama standartlarına uyar. Gereksinim kodları
 `../02-functional-requirements.md`, koleksiyonlar `../04-database-design.md`, yetki matrisi
 `../06-authentication-authorization.md`, test sonuçları `../07-test-report.md` dosyasındadır.
 
